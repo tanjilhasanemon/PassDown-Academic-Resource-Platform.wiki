@@ -9,12 +9,12 @@
 
 ## Team Information
 
-| Role | Full Name | Student ID |
-| :--- | :--- | :--- |
-| **Member 1** | Tanjil Hasan Emon | 2331024 |
-| **Member 2** | Tanjil Sarkar | 2312026 |
-| **Member 3** | Md Jawad Abdullah | 2230325 |
-| **Member 4** | S M Mashraful Islam | 2230836 |
+| Role | Full Name | Initials | Student ID | Assigned Functional Requirements |
+| :--- | :--- | :---: | :--- | :--- |
+| **Member 1** | Tanjil Hasan Emon | `THE` | 2331024 | FR-01, FR-02, FR-03 |
+| **Member 2** | Tanjil Sarkar | `TS` | 2312026 | FR-04, FR-05, FR-06 |
+| **Member 3** | Md Jawad Abdullah | `MJA` | 2230325 | FR-07, FR-08, FR-09 |
+| **Member 4** | S M Mashraful Islam | `SMMI` | 2230836 | FR-10, FR-11, FR-12 |
 
 ## 1. Introduction
 
@@ -89,7 +89,7 @@ Discord is used for communication and decisions. Trello is the official source o
 | **JWT** | JSON Web Token used to represent an authenticated session. |
 | **Scope** | A fine-grained permission such as `courses:write` or `contributions:moderate`. |
 | **MVP** | Minimum Viable Product defined by the approved scope in this document. |
-| **Confirmation part** | Given/When/Then acceptance criteria proving that a user story is satisfied. |
+| **Confirmation part** | User-facing Success/Failure outcomes and Given/When/Then acceptance criteria proving that a user story is satisfied. |
 
 ### 1.6 Risk Definitions
 
@@ -189,13 +189,38 @@ The following decisions establish the approved MVP baseline and remove inconsist
 ## 3. Requirements
 
 ### 3.1 Functional Requirements — User Stories with Confirmation
-The following are the **exact 12 primary functions** for the project. Every function has a user story and a confirmation part. The confirmation criteria are also the minimum acceptance criteria for the related Trello card and test case.
+The following are the **exact 12 primary functions** for the project (`FR-01` through `FR-12`), distributed equally across the 4 team members (3 FRs per member). Each requirement includes:
+1. **User Story Statement** (`As a **<role>**, I want to <goal>, so that <benefit>`),
+2. **User-Facing Confirmation (`Success:` steps `(a)–(d)` and `Failure: Display message -` cases `(a)–(d)`)**, and
+3. **Technical BDD Acceptance Criteria (`Given / When / Then`), Primary Endpoints, and Primary Verification Evidence**.
 
-#### FR-01 — Register and view a user profile
-* **User story:** As a prospective student, I want to register with my name, email, and password and view my own profile, so that I can use protected PassDown features.
+#### FR-01 — Register and view a user profile *(Owner: Member 1 — Tanjil Hasan Emon `THE` - 2331024)*
+
+* **User Story (1A — Registration):** As a **prospective student**, I want to register an account with my full name, university email, and password, so that I can access protected PassDown features to contribute and request study materials.
+  * **Success:**
+    * **(a)** The prospective student is presented with a clean, responsive registration browser window containing input fields for **Full Name**, **Email Address**, **Password**, and **Confirm Password**.
+    * **(b)** As the student types, inline validation confirms that the email format is valid and the password satisfies the minimum security policy before enabling the **Create Account** button.
+    * **(c)** Any attempt to inject or select an elevated role (such as `role=admin`) in the registration request is automatically rejected or ignored by the backend, ensuring all public sign-ups are strictly created with role `student` and a secure `bcrypt` password hash.
+    * **(d)** Once registration succeeds (`201 Created`), a confirmation message appears, and the student can immediately sign in and view their profile.
+  * **Failure: Display message -**
+    * **(a)** `"Registration failed – an account with this email address already exists."` *(HTTP `409 Conflict`)*
+    * **(b)** `"Registration failed – please provide a valid email address and a password of at least 8 characters."` *(HTTP `422 Unprocessable Entity`)*
+    * **(c)** `"Privilege escalation denied – public registration cannot create an administrator account."` *(HTTP `400 Bad Request` or forced to `student`)*
+    * **(d)** `"System error – unable to complete registration at the moment. Please try again."` *(HTTP `500`)*
+
+* **User Story (1B — View Own Profile `/me`):** As an **authenticated student or administrator**, I want to view my own user profile (`id`, `name`, `email`, `role`, and creation date), so that I can verify my active session identity without exposing sensitive credentials.
+  * **Success:**
+    * **(a)** The authenticated user is presented with a profile indicator in the navigation bar and a **My Profile** view in the browser window.
+    * **(b)** When `/api/v1/auth/me` is requested, the system displays the user's **Full Name**, **Email Address**, **Role Badge** (`student` or `admin`), and **Account Creation Date**.
+    * **(c)** The user's `password_hash` is strictly excluded by the response schema so it is never transmitted or exposed.
+  * **Failure: Display message -**
+    * **(a)** `"Session expired or unauthorized – please log in to view your profile."` *(HTTP `401 Unauthorized`)*
+    * **(b)** `"Profile unavailable – user account could not be found."` *(HTTP `404 Not Found`)*
+    * **(c)** `"System error – cannot load profile information at the moment."` *(HTTP `500`)*
+
 * **Actors:** Guest registering; authenticated Student or Admin viewing `/me`.
 * **Authorization:** Registration is public; profile retrieval requires a valid authenticated session.
-* **Confirmation / acceptance criteria:**
+* **Technical Confirmation / Acceptance Criteria (Given/When/Then):**
   * **Given** a visitor submits a unique valid email, name, and password, **when** registration is submitted, **then** the system creates one account with role `student` and stores only a secure password hash.
   * **Given** the submitted email already exists or required data is invalid, **when** registration is submitted, **then** the system returns a clear validation/conflict error and creates no duplicate account.
   * **Given** a public registration request attempts to set `role=admin`, **when** it is processed, **then** the system rejects or ignores that value and does not create a public Admin account.
@@ -203,11 +228,24 @@ The following are the **exact 12 primary functions** for the project. Every func
 * **Primary endpoints:** `POST /api/v1/auth/register`, `GET /api/v1/auth/me`
 * **Primary evidence:** registration integration test, duplicate-email test, role-escalation test, `/me` response test.
 
-#### FR-02 — Authenticate and authorize protected sessions
-* **User story:** As a registered user, I want to log in and receive an expiring authenticated session, so that the system can authorize my actions according to my role and scopes.
+#### FR-02 — Authenticate and authorize protected sessions *(Owner: Member 1 — Tanjil Hasan Emon `THE` - 2331024)*
+
+* **User Story:** As a **registered student or administrator**, I want to log in and receive an expiring authenticated session, so that the system can authorize my actions according to my role and security scopes.
+  * **Success:**
+    * **(a)** The registered user is presented with an intuitive **Sign In** browser window displaying input fields for **Email Address** and **Password**.
+    * **(b)** Upon submitting valid credentials (`POST /api/v1/auth/login`), the backend verifies the password hash and returns a signed, expiring JWT containing the subject identity (`sub`), `role`, and fine-grained security scopes.
+    * **(c)** The React frontend stores the JWT strictly in **in-memory state (`AuthContext`)**—never in `localStorage`—and attaches it as a `Bearer` token to protected API requests.
+    * **(d)** Role-restricted controls are conditionally displayed according to the user's scopes, while the backend independently enforces every scope check (`401`/`403`).
+    * **(e)** If the frontend receives `401 Unauthorized`, the response interceptor automatically clears the in-memory session and provides a clean path to log in again.
+  * **Failure: Display message -**
+    * **(a)** `"Login failed – invalid email address or password."` *(HTTP `401 Unauthorized`)*
+    * **(b)** `"Session expired – your login session has timed out. Please sign in again."` *(HTTP `401 Unauthorized` on missing/invalid/expired token)*
+    * **(c)** `"Access denied – you do not have the required permissions to perform this action."` *(HTTP `403 Forbidden` on missing security scope)*
+    * **(d)** `"System error – authentication service is temporarily unavailable."` *(HTTP `500`)*
+
 * **Actors:** Student and Admin.
 * **Authorization:** Login is public; protected endpoints require a valid token and required security scopes.
-* **Confirmation / acceptance criteria:**
+* **Technical Confirmation / Acceptance Criteria (Given/When/Then):**
   * **Given** valid registered credentials, **when** the login form is submitted, **then** the system returns a signed JWT containing the subject identity, role/scopes, and expiry.
   * **Given** invalid credentials, **when** login is submitted, **then** the system returns `401 Unauthorized` and issues no usable token.
   * **Given** a missing, invalid, or expired token, **when** a protected endpoint is called, **then** the system returns `401 Unauthorized`.
@@ -216,11 +254,22 @@ The following are the **exact 12 primary functions** for the project. Every func
 * **Primary endpoint:** `POST /api/v1/auth/login`
 * **Primary evidence:** login test, expiry/invalid-token test, Student-versus-Admin authorization matrix, frontend session test.
 
-#### FR-03 — Browse and search courses
-* **User story:** As a Guest, Student, or Admin, I want to browse and search courses by code or title, so that I can find the course whose materials I need.
+#### FR-03 — Browse and search courses *(Owner: Member 1 — Tanjil Hasan Emon `THE` - 2331024)*
+
+* **User Story:** As a **prospective or enrolled student (Guest, Student, or Admin)**, I want to browse and search courses by code or title, so that I can find the course whose study materials I need without logging in first.
+  * **Success:**
+    * **(a)** The visitor is presented with a responsive **Course Catalogue** browser window displaying a list of courses with each course's **Course Code**, **Course Title**, **Department**, and **Offered Semester**.
+    * **(b)** By typing a course code (e.g., `CSE 451`) or title keyword into the search bar (`?search=`), matching courses are dynamically filtered and displayed without requiring login.
+    * **(c)** Clicking on any course card opens the **Course Detail** page (`GET /api/v1/courses/{id}`), presenting links and navigation tabs for its **Core Materials**, **Approved Contributions**, and **Course Requests**.
+    * **(d)** If no courses match a search query, a clear empty-state message with a reset button is displayed.
+  * **Failure: Display message -**
+    * **(a)** `"No courses found matching your search query – try searching by another course code or title."` *(Empty search result state)*
+    * **(b)** `"Course not found – the requested course does not exist."` *(HTTP `404 Not Found` for unknown `course_id`)*
+    * **(c)** `"System error – unable to load the course catalogue at the moment."` *(HTTP `500`)*
+
 * **Actors:** Guest, Student, Admin.
 * **Authorization:** Public read access.
-* **Confirmation / acceptance criteria:**
+* **Technical Confirmation / Acceptance Criteria (Given/When/Then):**
   * **Given** a public visitor requests the course list, **when** the request succeeds, **then** the response includes course code, title, department, offered semester, and stable identifiers.
   * **Given** a search term matches a course code or title, **when** `?search=` is supplied, **then** matching courses are returned without requiring login.
   * **Given** a valid course id, **when** its detail is requested, **then** the course information is returned with links or navigation to its public resource sections.
@@ -228,11 +277,23 @@ The following are the **exact 12 primary functions** for the project. Every func
 * **Primary endpoints:** `GET /api/v1/courses`, `GET /api/v1/courses/{id}`
 * **Primary evidence:** guest browser test, search test, not-found test, responsive course-list screenshot.
 
-#### FR-04 — Manage courses
-* **User story:** As an Admin, I want to create, edit, and delete course records, so that the public catalogue remains accurate and curated.
+#### FR-04 — Manage courses *(Owner: Member 2 — Tanjil Sarkar `TS` - 2312026)*
+
+* **User Story:** As an **administrator**, I want to create, edit, and delete course records, so that the public academic catalogue remains accurate and curated.
+  * **Success:**
+    * **(a)** The administrator is presented with a **Manage Courses** browser interface containing controls to add a new course or edit/delete an existing course.
+    * **(b)** Submitting a unique **Course Code**, **Title**, **Department**, and **Offered Semester** (`POST /api/v1/courses`) persists the course and makes it immediately visible in public browsing.
+    * **(c)** Updating an existing course (`PUT /api/v1/courses/{id}`) saves the replacement metadata and updates the public catalogue view.
+    * **(d)** Deleting a course that has no dependent records (`DELETE /api/v1/courses/{id}`) removes it cleanly; if the course has dependent Core Materials, Contributions, or Requests, the system blocks deletion with `409 Conflict` to protect student data.
+  * **Failure: Display message -**
+    * **(a)** `"Course creation failed – a course with this course code already exists."` *(HTTP `409 Conflict`)*
+    * **(b)** `"Deletion blocked – cannot delete a course that has existing materials, contributions, or requests."` *(HTTP `409 Conflict`)*
+    * **(c)** `"Access denied – only administrators can create, edit, or delete courses."` *(HTTP `401` / `403 Forbidden`)*
+    * **(d)** `"Course not found – the target course no longer exists."` *(HTTP `404 Not Found`)*
+
 * **Actors:** Admin; Guest/Student as denied callers.
 * **Authorization:** Admin scope `courses:write`.
-* **Confirmation / acceptance criteria:**
+* **Technical Confirmation / Acceptance Criteria (Given/When/Then):**
   * **Given** an authenticated Admin submits valid unique course data, **when** creation is requested, **then** the course is persisted and appears in public browsing.
   * **Given** an existing course and valid replacement data, **when** an authorized Admin updates it, **then** the new values are persisted and visible in subsequent reads.
   * **Given** a course has no dependent records, **when** an authorized Admin deletes it, **then** it is removed from public browsing.
@@ -241,11 +302,22 @@ The following are the **exact 12 primary functions** for the project. Every func
 * **Primary endpoints:** `POST /api/v1/courses`, `PUT /api/v1/courses/{id}`, `DELETE /api/v1/courses/{id}`
 * **Primary evidence:** Admin CRUD test, duplicate-code test, dependency-protection test, Student/Guest denial test.
 
-#### FR-05 — Browse and filter public materials
-* **User story:** As a visitor or authenticated user, I want to browse a course's Core Materials and approved Contributions and filter them by type, so that I can find relevant links without seeing unreviewed content.
+#### FR-05 — Browse and filter public materials *(Owner: Member 2 — Tanjil Sarkar `TS` - 2312026)*
+
+* **User Story:** As a **visitor or authenticated student (Guest, Student, or Admin)**, I want to browse a course's Core Materials and approved Contributions and filter them by material type, so that I can find relevant study links without seeing unreviewed content.
+  * **Success:**
+    * **(a)** On a course detail page, the user is presented with organized lists of admin-curated **Core Materials** and community **Approved Contributions**, displaying each item's **Title**, **Type Badge**, **Description**, and **External HTTPS Link**.
+    * **(b)** By clicking a material type filter button (`slides`, `notes`, `past_paper`, `book`, or `other`), the list immediately updates to show only matching resources.
+    * **(c)** Any Contribution whose status is still `pending` or `rejected` is strictly excluded from public responses so unreviewed links never appear.
+    * **(d)** If no materials match the selected type filter, a clear empty-state message is rendered instead of a broken or blank view.
+  * **Failure: Display message -**
+    * **(a)** `"No materials found for the selected category – try selecting another filter or 'All'."` *(Empty filter state)*
+    * **(b)** `"Invalid material type filter – supported types are slides, notes, past_paper, book, or other."` *(HTTP `422 Unprocessable Entity`)*
+    * **(c)** `"Course not found – cannot load materials for an unknown course."` *(HTTP `404 Not Found`)*
+
 * **Actors:** Guest, Student, Admin.
 * **Authorization:** Public read access; only approved Contributions are public.
-* **Confirmation / acceptance criteria:**
+* **Technical Confirmation / Acceptance Criteria (Given/When/Then):**
   * **Given** a valid course, **when** public materials are requested, **then** the response contains Core Materials and approved Contributions with title, type, description, external URL, and source/category information.
   * **Given** a Contribution is `pending` or `rejected`, **when** public materials are requested, **then** that Contribution is excluded.
   * **Given** a supported type filter such as `slides`, `notes`, `past_paper`, `book`, or `other`, **when** it is applied, **then** only matching material records are returned.
@@ -253,11 +325,21 @@ The following are the **exact 12 primary functions** for the project. Every func
 * **Primary endpoints:** `GET /api/v1/courses/{id}/core-materials`, `GET /api/v1/courses/{id}/contributions`
 * **Primary evidence:** public visibility test, type-filter test, pending/rejected exclusion test, UI empty-state test.
 
-#### FR-06 — Manage Core Materials
-* **User story:** As an Admin, I want to create, edit, and delete course-linked Core Material links, so that every course has a trusted baseline of resources.
+#### FR-06 — Manage Core Materials *(Owner: Member 2 — Tanjil Sarkar `TS` - 2312026)*
+
+* **User Story:** As an **administrator**, I want to create, edit, and delete course-linked Core Material links, so that every course maintains a trusted baseline of study resources.
+  * **Success:**
+    * **(a)** The administrator is presented with **Add Core Material**, **Edit**, and **Delete** controls on the course management view (hidden from Guests and Students).
+    * **(b)** Submitting a valid **Title**, **Material Type** (`slides`, `notes`, `past_paper`, `book`, `other`), **External HTTPS URL**, and optional **Description** persists the Core Material and displays it immediately on the public course page.
+    * **(c)** Editing or deleting an existing Core Material (`PUT` / `DELETE /api/v1/core-materials/{id}`) immediately updates the public resource list.
+  * **Failure: Display message -**
+    * **(a)** `"Invalid material submission – please provide a valid HTTPS URL and a supported material type."` *(HTTP `422 Unprocessable Entity`)*
+    * **(b)** `"Target course or material not found."` *(HTTP `404 Not Found`)*
+    * **(c)** `"Access denied – only administrators can manage Core Materials."` *(HTTP `401` / `403 Forbidden`)*
+
 * **Actors:** Admin; Guest/Student as denied callers.
 * **Authorization:** Admin scope `materials:write`.
-* **Confirmation / acceptance criteria:**
+* **Technical Confirmation / Acceptance Criteria (Given/When/Then):**
   * **Given** an existing course and valid title, type, URL, and description, **when** an authorized Admin submits the material, **then** one Core Material is persisted and associated with that course.
   * **Given** an existing Core Material, **when** an authorized Admin edits it, **then** the updated metadata appears in the public course view.
   * **Given** an existing Core Material, **when** an authorized Admin deletes it, **then** it no longer appears in public results.
@@ -266,11 +348,21 @@ The following are the **exact 12 primary functions** for the project. Every func
 * **Primary endpoints:** `POST /api/v1/courses/{id}/core-materials`, `PUT /api/v1/core-materials/{id}`, `DELETE /api/v1/core-materials/{id}`
 * **Primary evidence:** Admin CRUD test, course foreign-key test, URL/type validation test, denial test.
 
-#### FR-07 — Submit a Contribution
-* **User story:** As an authenticated Student, or an Admin acting as an authorized contributor, I want to submit an external material link for a course, so that the community can review and publish useful resources.
+#### FR-07 — Submit a Contribution *(Owner: Member 3 — Md Jawad Abdullah `MJA` - 2230325)*
+
+* **User Story:** As an **authenticated student (or administrator acting as a contributor)**, I want to submit an external material link for a course, so that the community can review and publish useful study resources.
+  * **Success:**
+    * **(a)** The authenticated student is presented with a **Submit Contribution** form on the course detail page with fields for **Title**, **Material Type**, **External HTTPS Link**, and **Description**.
+    * **(b)** Upon submission (`POST /api/v1/courses/{id}/contributions`), the system validates the URL and course, records the submitting user (`submitted_by`), and forces the initial status to `pending`.
+    * **(c)** A confirmation notice (*"Contribution submitted for moderation — it will appear publicly once approved by an Admin"*) is displayed, and the `pending` link remains hidden from public visitors.
+  * **Failure: Display message -**
+    * **(a)** `"Authentication required – please sign in to submit a course contribution."` *(HTTP `401 Unauthorized`)*
+    * **(b)** `"Submission failed – please enter a valid HTTPS resource link and select a valid material type."` *(HTTP `422 Unprocessable Entity`)*
+    * **(c)** `"Course not found – cannot attach contribution to an unknown course."` *(HTTP `404 Not Found`)*
+
 * **Actors:** Student and Admin.
 * **Authorization:** Scope `contributions:write`; Guests are denied.
-* **Confirmation / acceptance criteria:**
+* **Technical Confirmation / Acceptance Criteria (Given/When/Then):**
   * **Given** an authorized authenticated user submits a valid course, title, type, URL, and description, **when** the Contribution is created, **then** it is persisted with status `pending` and the submitting user is recorded.
   * **Given** a Guest or authenticated user without `contributions:write`, **when** submission is attempted, **then** the system returns `401` or `403` and creates no record.
   * **Given** the course is invalid or required material data is invalid, **when** submission is attempted, **then** the system returns a validation/not-found response and creates no record.
@@ -278,11 +370,21 @@ The following are the **exact 12 primary functions** for the project. Every func
 * **Primary endpoint:** `POST /api/v1/courses/{id}/contributions`
 * **Primary evidence:** authenticated submission test, default-status test, invalid-input test, Guest denial test.
 
-#### FR-08 — Moderate Contributions
-* **User story:** As an Admin, I want to review, approve, or reject pending Contributions, so that only curated links become publicly visible.
+#### FR-08 — Moderate Contributions *(Owner: Member 3 — Md Jawad Abdullah `MJA` - 2230325)*
+
+* **User Story:** As an **administrator**, I want to review, approve, or reject pending Contributions, so that only curated, safe links become publicly visible.
+  * **Success:**
+    * **(a)** The administrator is presented with a dedicated **Moderation Queue** browser window (`GET /api/v1/contributions/pending`) listing all `pending` Contributions with course info, contributor name, external URL preview, and type.
+    * **(b)** Clicking **Approve** (`PATCH /api/v1/contributions/{id}/approve`) transitions the status to `approved`, removes it from the pending queue, and makes it immediately visible in public course materials.
+    * **(c)** Clicking **Reject** (`PATCH /api/v1/contributions/{id}/reject`) transitions the status to `rejected` and keeps the link permanently hidden from public views.
+  * **Failure: Display message -**
+    * **(a)** `"Access denied – only administrators can view the moderation queue or moderate contributions."` *(HTTP `401` / `403 Forbidden`)*
+    * **(b)** `"Moderation conflict – this contribution has already been approved or rejected."` *(HTTP `409 Conflict`)*
+    * **(c)** `"Contribution not found."` *(HTTP `404 Not Found`)*
+
 * **Actors:** Admin; Student/Guest as denied callers.
 * **Authorization:** Scope `contributions:moderate`.
-* **Confirmation / acceptance criteria:**
+* **Technical Confirmation / Acceptance Criteria (Given/When/Then):**
   * **Given** an authenticated Admin requests the moderation queue, **when** the request succeeds, **then** all and only the appropriate `pending` Contributions are returned with enough metadata for review.
   * **Given** a `pending` Contribution, **when** an authorized Admin approves it, **then** its status changes to `approved` and it appears in public material results.
   * **Given** a `pending` Contribution, **when** an authorized Admin rejects it, **then** its status changes to `rejected` and it remains hidden from public users.
@@ -291,11 +393,22 @@ The following are the **exact 12 primary functions** for the project. Every func
 * **Primary endpoints:** `GET /api/v1/contributions/pending`, `PATCH /api/v1/contributions/{id}/approve`, `PATCH /api/v1/contributions/{id}/reject`
 * **Primary evidence:** moderation queue test, approve visibility test, reject visibility test, under-privileged denial test.
 
-#### FR-09 — Manage one's own pending Contribution
-* **User story:** As a Student who submitted a Contribution, I want to edit or withdraw it while it is pending, so that I can correct mistakes before moderation.
+#### FR-09 — Manage one's own pending Contribution *(Owner: Member 3 — Md Jawad Abdullah `MJA` - 2230325)*
+
+* **User Story:** As a **student who submitted a Contribution**, I want to edit or withdraw it while it is still pending, so that I can fix mistakes or remove a link before moderation.
+  * **Success:**
+    * **(a)** In the student's **My Pending Contributions** view, each owned `pending` submission displays **Edit** and **Withdraw (Delete)** buttons.
+    * **(b)** Submitting valid changes (`PUT /api/v1/contributions/{id}`) updates the title, URL, type, or description while keeping the status as `pending`.
+    * **(c)** Clicking **Withdraw** (`DELETE /api/v1/contributions/{id}`) removes the pending record completely.
+    * **(d)** Once a Contribution has been `approved` or `rejected` by an Admin, the student's edit controls are locked/disabled so moderated records cannot be altered by students.
+  * **Failure: Display message -**
+    * **(a)** `"Permission denied – you can only edit or delete your own contributions."` *(HTTP `403 Forbidden`)*
+    * **(b)** `"Action locked – contributions that have already been approved or rejected cannot be edited."` *(HTTP `400` / `409 Conflict`)*
+    * **(c)** `"Contribution not found."` *(HTTP `404 Not Found`)*
+
 * **Actors:** Contribution owner; Admin may delete according to moderation policy.
 * **Authorization:** Owner checks are enforced in the service layer; Student changes are limited to `pending` records.
-* **Confirmation / acceptance criteria:**
+* **Technical Confirmation / Acceptance Criteria (Given/When/Then):**
   * **Given** a Student owns a `pending` Contribution, **when** valid edits are submitted, **then** the metadata is updated and the status remains `pending`.
   * **Given** a Student owns a `pending` Contribution, **when** deletion is requested, **then** the Contribution is removed and is not publicly visible.
   * **Given** a Student does not own the Contribution, **when** edit or deletion is attempted, **then** the system returns `403` or `404` according to the chosen privacy policy and makes no change.
@@ -304,11 +417,21 @@ The following are the **exact 12 primary functions** for the project. Every func
 * **Primary endpoints:** `PUT /api/v1/contributions/{id}`, `DELETE /api/v1/contributions/{id}`
 * **Primary evidence:** owner-success test, non-owner denial test, status-boundary test, Admin deletion test.
 
-#### FR-10 — Submit a Request
-* **User story:** As an authenticated Student, or an Admin acting as an authorized requester, I want to describe a missing material for a course, so that the community knows what resource is needed.
+#### FR-10 — Submit a Request *(Owner: Member 4 — S M Mashraful Islam `SMMI` - 2230836)*
+
+* **User Story:** As an **authenticated student (or administrator)**, I want to post a request describing a missing study material for a course, so that the community knows what resource is needed.
+  * **Success:**
+    * **(a)** On the course detail page, the authenticated student is presented with a **Request Missing Material** form containing a text area for the resource description.
+    * **(b)** Submitting a non-empty description (`POST /api/v1/courses/{id}/requests`) creates the Request with initial status `open` and records the submitting user.
+    * **(c)** The new Request immediately appears in the course's public **Requests** tab with an `Open` badge.
+  * **Failure: Display message -**
+    * **(a)** `"Authentication required – please sign in to submit a material request."` *(HTTP `401 Unauthorized`)*
+    * **(b)** `"Request submission failed – description cannot be empty or blank."` *(HTTP `422 Unprocessable Entity`)*
+    * **(c)** `"Course not found – cannot submit a request for an unknown course."` *(HTTP `404 Not Found`)*
+
 * **Actors:** Student and Admin.
 * **Authorization:** Scope `requests:write`; Guests are denied.
-* **Confirmation / acceptance criteria:**
+* **Technical Confirmation / Acceptance Criteria (Given/When/Then):**
   * **Given** an authorized authenticated user submits a valid course and non-empty description, **when** the Request is created, **then** it is persisted with status `open` and the submitting user is recorded.
   * **Given** a Guest or authenticated user without `requests:write`, **when** submission is attempted, **then** the system returns `401` or `403` and creates no record.
   * **Given** the course is invalid or the description is missing/blank, **when** submission is attempted, **then** the system returns a validation/not-found response and creates no record.
@@ -316,11 +439,20 @@ The following are the **exact 12 primary functions** for the project. Every func
 * **Primary endpoint:** `POST /api/v1/courses/{id}/requests`
 * **Primary evidence:** request creation test, default-status test, validation test, Guest denial test.
 
-#### FR-11 — Browse Requests
-* **User story:** As a Guest, Student, or Admin, I want to view Requests for a course and see whether each is open or fulfilled, so that I can identify unmet needs.
+#### FR-11 — Browse Requests *(Owner: Member 4 — S M Mashraful Islam `SMMI` - 2230836)*
+
+* **User Story:** As a **visitor, student, or administrator (Guest, Student, or Admin)**, I want to view Requests for a course and see whether each is `open` or `fulfilled`, so that I can identify unmet resource needs.
+  * **Success:**
+    * **(a)** Opening the **Requests** tab on a course detail page (`GET /api/v1/courses/{id}/requests`) displays all Requests for that course without requiring login.
+    * **(b)** Each Request card clearly shows its **Description**, **Status Badge** (`Open` or `Fulfilled`), **Author Display Name**, and **Creation Timestamp**.
+    * **(c)** Unauthenticated Guests see a clean read-only list with no mutation buttons exposed.
+  * **Failure: Display message -**
+    * **(a)** `"No material requests have been posted for this course yet."` *(Empty state)*
+    * **(b)** `"Course not found – cannot load requests for an unknown course."` *(HTTP `404 Not Found`)*
+
 * **Actors:** Guest, Student, Admin.
 * **Authorization:** Public read access under the decision in §2.7.
-* **Confirmation / acceptance criteria:**
+* **Technical Confirmation / Acceptance Criteria (Given/When/Then):**
   * **Given** a valid course, **when** its Requests are requested, **then** the response includes request id, description, status, author display information allowed by policy, and creation information.
   * **Given** a Request is `open` or `fulfilled`, **when** the public list is loaded, **then** its current status is represented consistently in the API and UI.
   * **Given** a Guest requests a course's Requests, **when** the request succeeds, **then** no login is required and no write control is exposed.
@@ -328,11 +460,21 @@ The following are the **exact 12 primary functions** for the project. Every func
 * **Primary endpoint:** `GET /api/v1/courses/{id}/requests`
 * **Primary evidence:** Guest list test, status-rendering test, not-found test, UI read-only test.
 
-#### FR-12 — Fulfill a Request
-* **User story:** As the author of a Request or an Admin, I want to mark an open Request as fulfilled, so that the catalogue reflects that the need has been addressed.
+#### FR-12 — Fulfill a Request *(Owner: Member 4 — S M Mashraful Islam `SMMI` - 2230836)*
+
+* **User Story:** As the **author of a Request or an administrator**, I want to mark an open Request as fulfilled (or delete it under policy), so that the course catalogue accurately reflects that the resource need has been addressed.
+  * **Success:**
+    * **(a)** When the original Request author or an Admin views an `open` Request, a **Mark as Fulfilled** button (`PATCH /api/v1/requests/{id}/fulfill`) and a **Delete** button (`DELETE /api/v1/requests/{id}`) are displayed.
+    * **(b)** Clicking **Mark as Fulfilled** transitions the Request status to `fulfilled` and updates its badge in the UI.
+    * **(c)** Non-owner Students and Guests cannot see or trigger the fulfillment action; any direct API attempt by a non-owner Student returns `403 Forbidden`.
+  * **Failure: Display message -**
+    * **(a)** `"Permission denied – only the request author or an administrator can mark this request as fulfilled."` *(HTTP `401` / `403 Forbidden`)*
+    * **(b)** `"Request is already marked as fulfilled."` *(HTTP `409 Conflict` or idempotent notice)*
+    * **(c)** `"Request not found."` *(HTTP `404 Not Found`)*
+
 * **Actors:** Request owner and Admin; other Students/Guests are denied.
 * **Authorization:** Owner-or-Admin rule plus scope `requests:write`; ownership is checked in the service layer.
-* **Confirmation / acceptance criteria:**
+* **Technical Confirmation / Acceptance Criteria (Given/When/Then):**
   * **Given** the original author owns an `open` Request, **when** fulfillment is submitted, **then** the status changes to `fulfilled` and the updated status is returned.
   * **Given** an Admin with the required authority submits fulfillment for an `open` Request, **when** the request succeeds, **then** the status changes to `fulfilled`.
   * **Given** another Student, a Guest, or an unauthenticated caller attempts fulfillment, **when** the request is sent, **then** the system returns `401` or `403` and leaves the Request unchanged.
@@ -456,20 +598,20 @@ The final code shall define these names once per backend security module and doc
 
 ### 3.5 Traceability and Verification Matrix
 
-| Requirement | PRD/SRS Intent | Main Implementation Area | Minimum Verification |
-| :--- | :--- | :--- | :--- |
-| **FR-01** | FR-1–FR-5 | Auth router/service, User model, registration/profile UI | Register, duplicate email, role escalation, `/me`. |
-| **FR-02** | FR-2, NFR-1–NFR-2 | JWT/security dependencies, AuthContext, route guards | Valid login, invalid token, expiry, missing scope, frontend 401. |
-| **FR-03** | FR-7, FR-18 | Course repository/service, public course pages | Guest list/detail, search, unknown course. |
-| **FR-04** | FR-6 | Admin course router/service/UI | Admin CRUD, duplicate code, dependency 409, denial. |
-| **FR-05** | FR-9, FR-11, FR-17 | Public material queries, course detail UI | Approved-only visibility, type filter, empty state. |
-| **FR-06** | FR-8 | Core Material model/router/service/admin UI | Admin CRUD, invalid URL/course, denial. |
-| **FR-07** | FR-10 | Contribution create schema/router/service/student UI | Authenticated create, pending default, invalid input, Guest denial. |
-| **FR-08** | FR-11–FR-12 | Moderation router/service/admin queue | Pending queue, approve/reject, public visibility, denial. |
-| **FR-09** | FR-13 | Contribution ownership service/student UI | Owner edit/delete, non-owner denial, status boundary. |
-| **FR-10** | FR-14 | Request create router/service/student UI | Create open Request, validation, Guest denial. |
-| **FR-11** | FR-15 | Public Request query/UI | Guest list, status rendering, unknown course. |
-| **FR-12** | FR-16 plus TDD request deletion | Request service/UI | Owner/Admin fulfill, non-owner denial, repeated action, delete policy. |
+| Requirement | Owner | PRD/SRS Intent | Main Implementation Area | Minimum Verification |
+| :--- | :---: | :--- | :--- | :--- |
+| **FR-01** | `THE` | FR-1–FR-5 | Auth router/service, User model, registration/profile UI | Register, duplicate email, role escalation, `/me`. |
+| **FR-02** | `THE` | FR-2, NFR-1–NFR-2 | JWT/security dependencies, AuthContext, route guards | Valid login, invalid token, expiry, missing scope, frontend 401. |
+| **FR-03** | `THE` | FR-7, FR-18 | Course repository/service, public course pages | Guest list/detail, search, unknown course. |
+| **FR-04** | `TS` | FR-6 | Admin course router/service/UI | Admin CRUD, duplicate code, dependency 409, denial. |
+| **FR-05** | `TS` | FR-9, FR-11, FR-17 | Public material queries, course detail UI | Approved-only visibility, type filter, empty state. |
+| **FR-06** | `TS` | FR-8 | Core Material model/router/service/admin UI | Admin CRUD, invalid URL/course, denial. |
+| **FR-07** | `MJA` | FR-10 | Contribution create schema/router/service/student UI | Authenticated create, pending default, invalid input, Guest denial. |
+| **FR-08** | `MJA` | FR-11–FR-12 | Moderation router/service/admin queue | Pending queue, approve/reject, public visibility, denial. |
+| **FR-09** | `MJA` | FR-13 | Contribution ownership service/student UI | Owner edit/delete, non-owner denial, status boundary. |
+| **FR-10** | `SMMI` | FR-14 | Request create router/service/student UI | Create open Request, validation, Guest denial. |
+| **FR-11** | `SMMI` | FR-15 | Public Request query/UI | Guest list, status rendering, unknown course. |
+| **FR-12** | `SMMI` | FR-16 plus TDD request deletion | Request service/UI | Owner/Admin fulfill, non-owner denial, repeated action, delete policy. |
 
 ## 4. Verification and Release Acceptance
 
@@ -510,7 +652,7 @@ A requirement may move to Trello `Done` only when:
 ### 4.4 Demonstration Sequence
 The final demonstration should use seeded, non-sensitive accounts and follow this order:
 1. Open the application as a Guest and search for a course.
-2. Open the course detail and show Core Materials, approved Contributions, filters, and Requests.
+2. Open the course details and show Core Materials, approved Contributions, filters, and Requests.
 3. Register a Student and log in.
 4. Submit a Contribution and show that it is `pending` and not public.
 5. Submit a Request and show it as `open`.
