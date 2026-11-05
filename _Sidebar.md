@@ -1,7 +1,7 @@
 ### PassDown Wiki Navigation
 * [[Home]]
 * [[SRS - Software Requirements Specification]]
-* [[SRS - Software Requirements Specification]]
+* [[SDS - Software Design Specification]]
 * [[Architectural Pattern - ECB and Layered Design]]
 * [[Coding Standard 01 - Python and FastAPI]]
 * [[Coding Standard 02 - TypeScript and React]]
