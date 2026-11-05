@@ -1,4 +1,3 @@
-```markdown
 # UI Design & Jakob Nielsen's 10 Usability Heuristics Evaluation
 **Author:** Tanjil Hasan Emon (`THE`) — ID: 2331024  
 **Course:** CSE 451 — Software Engineering (Independent University, Bangladesh)  
@@ -24,4 +23,3 @@ PassDown's React 18 + TypeScript + Tailwind CSS interface (`frontend/src/App.tsx
 | **8** | **Aesthetic and Minimalist Design** | High signal-to-noise ratio with zero decorative clutter; role-specific details are tucked cleanly inside on-demand modals (`/me` Profile Inspector and Live RBAC Scope Matrix Inspector). | `SRS §3.3.1`, `NFR-06` |
 | **9** | **Help Users Recognize, Diagnose, and Recover from Errors** | Structured `ApiError` handling translates HTTP `401`, `403`, `404`, `409`, and `422` responses into plain-language banners—including the `401 INTERCEPTOR` top bar with a direct **`Sign in again`** recovery button. | `FR-01`, `FR-02`, `FR-03`, `NFR-08` |
 | **10** | **Help and Documentation** | Empty-state cards explain why zero courses matched a query and provide a 1-click reset button; inline form hints clarify password hashing (`bcrypt`) and role-escalation rules (`role="student"`). | `FR-01`, `FR-03`, `NFR-06` |
-```
