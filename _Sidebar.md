@@ -1,5 +1,5 @@
 ### PassDown Wiki Navigation
-* [[Home]]
+[[Home]]
 * [[SRS - Software Requirements Specification]]
 * [[SDS - Software Design Specification]]
 * [[Architectural Pattern - ECB and Layered Design]]
@@ -9,3 +9,5 @@
 * [[Documentation Tool 2 - TypeDoc and JSDoc]]
 * [[CI using GitHub Actions]]
 * [[Unit Testing Documentation (Pytest)]]
+* [[UI Design and Nielsen Heuristics]]
+* [[Team Collaboration and Sprint Scrum Logs]]
