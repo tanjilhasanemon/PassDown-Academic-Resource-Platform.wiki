@@ -1,12 +1,12 @@
-# PassDown
-## Architectural Pattern — Entity–Control–Boundary (ECB) & Layered Design
+﻿# PassDown
+## Architectural Pattern â€” Entityâ€“Controlâ€“Boundary (ECB) & Layered Design
 
 | Document field | Value |
 |---|---|
-| Document version | 2.0 — Final Production & Reference Blueprint |
-| Course | CSE 451 — Software Engineering |
+| Document version | 2.0 â€” Final Production & Reference Blueprint |
+| Course | CSE 451 â€” Software Engineering |
 | Institution | Independent University, Bangladesh (IUB) |
-| Project | PassDown — Academic Resource-Sharing Platform |
+| Project | PassDown â€” Academic Resource-Sharing Platform |
 | Author | Tanjil Hasan Emon (`THE`, ID: `2331024`) |
 | Baseline References | PassDown SRS v2.0 & SDS v2.0 |
 | Repository | `https://github.com/tanjilhasanemon/PassDown-Academic-Resource-Platform` |
@@ -15,12 +15,12 @@
 
 ## 1. Executive Architectural Overview
 
-PassDown is engineered around the **Entity–Control–Boundary (ECB)** architectural pattern (also known as **Boundary–Control–Entity / BCE**, formalized by Ivar Jacobson in Object-Oriented Software Engineering), realized through a **strict 4-tier Layered Architecture** with **Repository** and **Dependency Injection** patterns.
+PassDown is engineered around the **Entityâ€“Controlâ€“Boundary (ECB)** architectural pattern (also known as **Boundaryâ€“Controlâ€“Entity / BCE**, formalized by Ivar Jacobson in Object-Oriented Software Engineering), realized through a **strict 4-tier Layered Architecture** with **Repository** and **Dependency Injection** patterns.
 
 Rather than mixing HTTP parsing, authorization logic, and SQL queries inside monolithic route handlers, PassDown partitions every user interaction into three strictly isolated architectural roles:
 
 1. **Boundary (`Frontend SPA` + `FastAPI Routers` + `Pydantic v2 Schemas`):** Mediates all communication between external actors (browsers, HTTP clients) and the system core. Translates UI events and HTTP requests into strongly typed Data Transfer Objects (DTOs) and maps domain results back to HTTP responses.
-2. **Control (`Domain Services` + `Security / RBAC Engine` + `Audit Logger`):** Acts as the authoritative brain of the application. Orchestrates every use case (`FR-01`–`FR-12`), enforces Argon2id/JWT/refresh-token security, evaluates OAuth2 scopes, verifies resource ownership, executes moderation and fulfillment state machines, and writes immutable audit trails.
+2. **Control (`Domain Services` + `Security / RBAC Engine` + `Audit Logger`):** Acts as the authoritative brain of the application. Orchestrates every use case (`FR-01`â€“`FR-12`), enforces Argon2id/JWT/refresh-token security, evaluates OAuth2 scopes, verifies resource ownership, executes moderation and fulfillment state machines, and writes immutable audit trails.
 3. **Entity (`Repositories` + `SQLAlchemy 2.0 ORM Models` + `PostgreSQL`):** Encapsulates persistent domain state and relational integrity (`app_user`, `user_session`, `course`, `core_material`, `contribution`, `request`, `study_group*`, `audit_log`), completely decoupled from HTTP status codes and UI presentation.
 
 ---
@@ -31,11 +31,11 @@ Before committing to ECB + Layered Architecture, the team evaluated four candida
 
 | Evaluation Criterion | **ECB + 4-Tier Layered (Selected)** | Monolithic MVC (Fat Controllers) | Microservices Architecture | Serverless Functions-Only |
 |---|---|---|---|---|
-| **Security Boundary Enforcement** | **High** — All RBAC, ownership, and state rules live centrally in Control Services, unreachable by UI bypass. | **Low–Medium** — Auth and business checks often leak into views or duplicate across controllers. | **High** — Strong isolation, but requires distributed auth gateway and token propagation. | **Medium** — Repeated auth/DB boilerplate across isolated function entrypoints. |
-| **Unit & Integration Testability** | **Excellent** — Control services and repositories can be tested in isolation via Pytest + SQLite. | **Poor–Fair** — Business logic tightly coupled to HTTP request/response objects. | **Complex** — Requires contract testing, service mocks, and multi-container orchestration. | **Fair** — Harder to test shared transactional workflows locally. |
-| **4-Member Team Parallelism** | **High** — Each member owns vertical slices (`FR-01`–`FR-12`) across clean, non-overlapping files. | **Medium** — Frequent merge conflicts in shared controller/model files. | **High** — Independent services, but high DevOps overhead for a 1-semester course. | **Medium** — Shared schema drift across independent function folders. |
-| **Zero-Budget Deployment Fit** | **Optimal** — Single Vercel Services project + Supabase Session Pooler (`vercel.json`). | **Good** — Single deployable unit. | **Poor** — Exceeds free-tier container/network limits and adds latency. | **Good** — Suffers from fragmented cold starts and connection-pool exhaustion. |
-| **Long-Term Evolvability** | **High** — Any Control Service + Repository slice can later be extracted into a standalone service without rewriting domain rules. | **Low** — Becomes a "Big Ball of Mud" as features grow. | **High** — Built for large multi-team orgs. | **Medium** — Hard to maintain shared domain invariants. |
+| **Security Boundary Enforcement** | **High** â€” All RBAC, ownership, and state rules live centrally in Control Services, unreachable by UI bypass. | **Lowâ€“Medium** â€” Auth and business checks often leak into views or duplicate across controllers. | **High** â€” Strong isolation, but requires distributed auth gateway and token propagation. | **Medium** â€” Repeated auth/DB boilerplate across isolated function entrypoints. |
+| **Unit & Integration Testability** | **Excellent** â€” Control services and repositories can be tested in isolation via Pytest + SQLite. | **Poorâ€“Fair** â€” Business logic tightly coupled to HTTP request/response objects. | **Complex** â€” Requires contract testing, service mocks, and multi-container orchestration. | **Fair** â€” Harder to test shared transactional workflows locally. |
+| **4-Member Team Parallelism** | **High** â€” Each member owns vertical slices (`FR-01`â€“`FR-12`) across clean, non-overlapping files. | **Medium** â€” Frequent merge conflicts in shared controller/model files. | **High** â€” Independent services, but high DevOps overhead for a 1-semester course. | **Medium** â€” Shared schema drift across independent function folders. |
+| **Zero-Budget Deployment Fit** | **Optimal** â€” Single Vercel Services project + Supabase Session Pooler (`vercel.json`). | **Good** â€” Single deployable unit. | **Poor** â€” Exceeds free-tier container/network limits and adds latency. | **Good** â€” Suffers from fragmented cold starts and connection-pool exhaustion. |
+| **Long-Term Evolvability** | **High** â€” Any Control Service + Repository slice can later be extracted into a standalone service without rewriting domain rules. | **Low** â€” Becomes a "Big Ball of Mud" as features grow. | **High** â€” Built for large multi-team orgs. | **Medium** â€” Hard to maintain shared domain invariants. |
 
 **Decision Rationale:** ECB + Layered Architecture delivers the **highest security discipline and testability per unit of operational complexity**, fitting both our 4-person academic team and production-grade web engineering standards.
 
@@ -47,13 +47,13 @@ Before committing to ECB + Layered Architecture, the team evaluated four candida
 
 ```mermaid
 flowchart TB
-    subgraph BoundaryUI["BOUNDARY LAYER — PRESENTATION TIER (frontend/src/)"]
+    subgraph BoundaryUI["BOUNDARY LAYER â€” PRESENTATION TIER (frontend/src/)"]
         Pages["React 19 + TypeScript Pages<br/>(Catalog, CourseDetail, Login, Register, Dashboard, Groups, AdminHub)"]
         Client["Typed Axios Client & AuthContext<br/>(Bearer Attachment, Silent 401 Refresh Interceptor, Light/Dark CSS Tokens)"]
         Pages --> Client
     end
 
-    subgraph BoundaryHTTP["BOUNDARY LAYER — HTTP TRANSPORT & CONTRACT TIER (backend/api/v1 & schemas/)"]
+    subgraph BoundaryHTTP["BOUNDARY LAYER â€” HTTP TRANSPORT & CONTRACT TIER (backend/api/v1 & schemas/)"]
         MW["HTTP Security Middleware<br/>(CORS, X-Frame-Options: DENY, CSP, nosniff, Referrer-Policy)"]
         Routers["FastAPI Routers (api/v1/*.py)<br/>(Route Parsing, Status Codes, OAuth2 SecurityScopes)"]
         Schemas["Pydantic v2 Schemas (schemas/*.py)<br/>(Strict Input Validation, HTTP(S) URL Check, Safe Output DTOs)"]
@@ -61,7 +61,7 @@ flowchart TB
         Routers <--> Schemas
     end
 
-    subgraph Control["CONTROL LAYER — BUSINESS LOGIC & SECURITY TIER (backend/services, core, dependencies/)"]
+    subgraph Control["CONTROL LAYER â€” BUSINESS LOGIC & SECURITY TIER (backend/services, core, dependencies/)"]
         Deps["Auth & RBAC Dependencies (dependencies/auth.py)<br/>(JWT Decode, Scope Verification, Active/Ban Guard)"]
         Services["Domain Services (services/*.py)<br/>(Auth, Session Rotation, Course, CoreMaterial, Contribution, Request, Stats)"]
         CoreSec["Core Security & Audit (core/security.py, core/audit.py, core/config.py)<br/>(Argon2id + Pepper, HS256 JWT, HMAC-SHA256 Refresh Digest, Audit Trail)"]
@@ -69,7 +69,7 @@ flowchart TB
         Services --> CoreSec
     end
 
-    subgraph Entity["ENTITY LAYER — PERSISTENCE & DATA ACCESS TIER (backend/repositories & models/)"]
+    subgraph Entity["ENTITY LAYER â€” PERSISTENCE & DATA ACCESS TIER (backend/repositories & models/)"]
         Repos["Repositories (repositories/*.py)<br/>(Parameterized SQLAlchemy 2.0 Queries, Filtering, Pagination)"]
         Models["ORM Entities (models/*.py) & Alembic Migrations<br/>(AppUser, UserSession, Course, CoreMaterial, Contribution, Request, StudyGroup*, AuditLog)"]
         DB[("Supabase PostgreSQL<br/>(Session Pooler / SQLite CI)")]
@@ -172,7 +172,7 @@ sequenceDiagram
 The following canonical pattern shows how any new or refactored PassDown feature must split responsibilities cleanly across the three layers:
 
 ```python
-# 1. BOUNDARY LAYER — backend/api/v1/contributions.py (HTTP + Scope Declaration Only)
+# 1. BOUNDARY LAYER â€” backend/api/v1/contributions.py (HTTP + Scope Declaration Only)
 @router.patch("/contributions/{contribution_id}/status", response_model=ContributionRead)
 def update_contribution_status(
     contribution_id: int,
@@ -191,7 +191,7 @@ def update_contribution_status(
 ```
 
 ```python
-# 2. CONTROL LAYER — backend/services/contribution.py (Domain Rules & State Machine)
+# 2. CONTROL LAYER â€” backend/services/contribution.py (Domain Rules & State Machine)
 class ContributionService:
     @staticmethod
     def update_contribution_status(
@@ -205,7 +205,7 @@ class ContributionService:
 ```
 
 ```python
-# 3. ENTITY LAYER — backend/repositories/contribution.py (Pure Persistence)
+# 3. ENTITY LAYER â€” backend/repositories/contribution.py (Pure Persistence)
 class ContributionRepository:
     @staticmethod
     def set_status(db: Session, contribution: Contribution, status_val: str) -> Contribution:
@@ -222,31 +222,31 @@ class ContributionRepository:
 
 ```text
 PassDown-Academic-Resource-Platform/
-├── vercel.json                      # Unified Vercel Services routing (/api -> FastAPI, / -> Vite)
-├── .github/workflows/
-│   ├── ci.yml                       # Automated Ruff, Bandit, Pytest, Sphinx & Vite/TS CI
-│   └── codeql.yml                   # Automated CodeQL security scanning (Python + JS/TS)
-├── docs/source/                     # Sphinx autodoc documentation organized by ECB layer
-│   ├── entity_layer.rst             # models.* & repositories.*
-│   ├── control_layer.rst            # services.* & core.*
-│   └── boundary_layer.rst           # api.v1.* & schemas.*
-├── backend/                         # FastAPI + SQLAlchemy 2.0 Backend
-│   ├── main.py                      # App factory, lifespan seeding & security middleware
-│   ├── api/v1/                      # [BOUNDARY] HTTP Routers (auth, me, courses, materials, contributions, requests, groups, admin)
-│   ├── schemas/                     # [BOUNDARY] Pydantic v2 request/response DTOs & URL validators
-│   ├── dependencies/                # [CONTROL]  JWT extraction & OAuth2 SecurityScopes guards
-│   ├── core/                        # [CONTROL]  Argon2id/JWT/HMAC security, config, DB engine, audit logger
-│   ├── services/                    # [CONTROL]  Domain business logic & ownership/state machines
-│   ├── repositories/                # [ENTITY]   Parameterized SQLAlchemy data-access layer
-│   ├── models/                      # [ENTITY]   10 SQLAlchemy 2.0 ORM relational models
-│   ├── scripts/                     # Idempotent demo & admin seeders
-│   └── tests/                       # Pytest unit, integration, RBAC & 100% docstring coverage suites
-└── frontend/                        # [BOUNDARY] React 19 + TypeScript 7 + Vite 8 SPA
-    ├── src/api/                     # Typed Axios client & token refresh interceptors
-    ├── src/context/                 # AuthContext & ThemeContext (Light / Carbon Dark)
-    ├── src/pages/                   # Route-level views (Catalog, Detail, Dashboard, Groups, AdminHub)
-    ├── src/components/              # Reusable UI components & Admin tabs
-    └── src/types/                   # Strict TypeScript interfaces mirroring backend schemas
+â”œâ”€â”€ vercel.json                      # Unified Vercel Services routing (/api -> FastAPI, / -> Vite)
+â”œâ”€â”€ .github/workflows/
+â”‚   â”œâ”€â”€ ci.yml                       # Automated Ruff, Bandit, Pytest, Sphinx & Vite/TS CI
+â”‚   â””â”€â”€ codeql.yml                   # Automated CodeQL security scanning (Python + JS/TS)
+â”œâ”€â”€ docs/source/                     # Sphinx autodoc documentation organized by ECB layer
+â”‚   â”œâ”€â”€ entity_layer.rst             # models.* & repositories.*
+â”‚   â”œâ”€â”€ control_layer.rst            # services.* & core.*
+â”‚   â””â”€â”€ boundary_layer.rst           # api.v1.* & schemas.*
+â”œâ”€â”€ backend/                         # FastAPI + SQLAlchemy 2.0 Backend
+â”‚   â”œâ”€â”€ main.py                      # App factory, lifespan seeding & security middleware
+â”‚   â”œâ”€â”€ api/v1/                      # [BOUNDARY] HTTP Routers (auth, me, courses, materials, contributions, requests, groups, admin)
+â”‚   â”œâ”€â”€ schemas/                     # [BOUNDARY] Pydantic v2 request/response DTOs & URL validators
+â”‚   â”œâ”€â”€ dependencies/                # [CONTROL]  JWT extraction & OAuth2 SecurityScopes guards
+â”‚   â”œâ”€â”€ core/                        # [CONTROL]  Argon2id/JWT/HMAC security, config, DB engine, audit logger
+â”‚   â”œâ”€â”€ services/                    # [CONTROL]  Domain business logic & ownership/state machines
+â”‚   â”œâ”€â”€ repositories/                # [ENTITY]   Parameterized SQLAlchemy data-access layer
+â”‚   â”œâ”€â”€ models/                      # [ENTITY]   10 SQLAlchemy 2.0 ORM relational models
+â”‚   â”œâ”€â”€ scripts/                     # Idempotent demo & admin seeders
+â”‚   â””â”€â”€ tests/                       # Pytest unit, integration, RBAC & 100% docstring coverage suites
+â””â”€â”€ frontend/                        # [BOUNDARY] React 19 + TypeScript 7 + Vite 8 SPA
+    â”œâ”€â”€ src/api/                     # Typed Axios client & token refresh interceptors
+    â”œâ”€â”€ src/context/                 # AuthContext & ThemeContext (Light / Carbon Dark)
+    â”œâ”€â”€ src/pages/                   # Route-level views (Catalog, Detail, Dashboard, Groups, AdminHub)
+    â”œâ”€â”€ src/components/              # Reusable UI components & Admin tabs
+    â””â”€â”€ src/types/                   # Strict TypeScript interfaces mirroring backend schemas
 ```
 
 ---
@@ -255,7 +255,7 @@ PassDown-Academic-Resource-Platform/
 
 | Quality Attribute | How ECB + Layered Architecture Guarantees It | Verification Mechanism |
 |---|---|---|
-| **Security (`NFR-01`–`NFR-04`)** | Centralizes Argon2id, HS256 JWT, HMAC-SHA256 refresh digests, OAuth2 scopes, and ownership checks inside the Control layer. | `test_security_rbac.py`, Bandit `-ll`, GitHub CodeQL (0 alerts). |
+| **Security (`NFR-01`â€“`NFR-04`)** | Centralizes Argon2id, HS256 JWT, HMAC-SHA256 refresh digests, OAuth2 scopes, and ownership checks inside the Control layer. | `test_security_rbac.py`, Bandit `-ll`, GitHub CodeQL (0 alerts). |
 | **Testability (`NFR-12`)** | Services and repositories run directly against ephemeral SQLite in CI without browser dependencies. | `pytest -v --cov=.` (`21` automated tests passing in `<5s`). |
 | **Maintainability (`NFR-09`)** | Strict layer boundaries + `349/349` (`100.0%`) Google-style docstrings make every module self-documenting. | `test_docstring_coverage.py`, Ruff, Sphinx HTML build. |
 | **Portability (`NFR-11`)** | Database dialect and environment configuration are isolated inside `core/config.py` and `core/database.py`. | Runs identically on local SQLite and Vercel + Supabase PostgreSQL. |
@@ -263,7 +263,7 @@ PassDown-Academic-Resource-Platform/
 ### Architectural Refactoring Checklist (For Upcoming Codebase Improvements)
 Whenever extending or refactoring PassDown, verify these 4 checks before merging:
 1. Move any direct `db.query(...)` calls still inside routers (e.g., `api/v1/admin_ops.py` or `api/v1/groups.py`) down into dedicated `services/` + `repositories/` classes to achieve 100% pure ECB compliance.
-2. Define explicit Pydantic request/response schemas in `backend/schemas/` for every endpoint — never return raw untyped `dict` objects in new routes.
+2. Define explicit Pydantic request/response schemas in `backend/schemas/` for every endpoint â€” never return raw untyped `dict` objects in new routes.
 3. Add matching `Given / When / Then` unit and RBAC negative tests (`401`/`403`/`422`) in `backend/tests/` for every new Control Service rule.
 4. Keep `docs/source/*.rst` and `frontend/typedoc.json` synchronized whenever new modules are introduced.
 

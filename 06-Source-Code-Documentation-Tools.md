@@ -1,15 +1,15 @@
-# PassDown
+﻿# PassDown
 ## Source Code Documentation Tools (Sphinx, TypeDoc & OpenAPI)
 
 | Document field | Value |
 |---|---|
-| Document version | 2.0 — Final Production Documentation Standard |
-| Course | CSE 451 — Software Engineering |
+| Document version | 2.0 â€” Final Production Documentation Standard |
+| Course | CSE 451 â€” Software Engineering |
 | Institution | Independent University, Bangladesh (IUB) |
-| Project | PassDown — Academic Resource-Sharing Platform |
+| Project | PassDown â€” Academic Resource-Sharing Platform |
 | Authors | Md Jawad Abdullah (`MJA`, ID: `2230325`) & S M Mashraful Islam (`SMMI`, ID: `2230836`) |
 | Tools Covered | **Sphinx** (`autodoc` + `napoleon` + `sphinx_rtd_theme`), **TypeDoc** (TSDoc/JSDoc), **FastAPI OpenAPI / Swagger UI** |
-| Docstring Coverage | `349 / 349` (`100.0%`) backend modules, classes, and functions — enforced in CI |
+| Docstring Coverage | `349 / 349` (`100.0%`) backend modules, classes, and functions â€” enforced in CI |
 
 ---
 
@@ -21,11 +21,11 @@ Manual external documentation quickly falls out of sync with evolving codebases.
 
 | Ecosystem | Tool | Pros | Cons | Decision |
 |---|---|---|---|---|
-| **Python Backend** | **Sphinx (`autodoc` + `napoleon`)** | • Industry standard for Python; parses Google-style docstrings & Python 3.11+ type hints.<br>• Supports ECB layer organization (`.rst`), full-text search, and source-code links (`viewcode`).<br>• Builds cleanly inside GitHub Actions CI. | • Initial `conf.py` and `.rst` setup takes slightly more effort than minimal tools. | **Selected** |
-| **Python Backend** | `pdoc` | • Zero-config HTML generation. | • Less customizable sectioning and weaker multi-layer architectural structuring. | Not selected |
-| **TypeScript Frontend** | **TypeDoc (TSDoc/JSDoc)** | • Natively parses `tsconfig.json` and TypeScript interfaces without duplicating types in `@param {type}` tags.<br>• Generates clean, searchable static HTML docs via `npm run docs`. | • Requires clean strict TypeScript compilation (`tsc`) to avoid type warnings. | **Selected** |
-| **TypeScript Frontend** | Plain `JSDoc` | • Widely known in legacy JavaScript projects. | • Poor support for modern TypeScript generics, unions, and React 19 TSX syntax. | Not selected |
-| **REST Contract** | **FastAPI OpenAPI / Swagger UI** | • Zero-drift interactive API testing directly at `/api/docs` and `/api/redoc` on live Vercel. | • Documents HTTP boundary only (does not document internal Control/Entity classes). | **Selected (Companion)** |
+| **Python Backend** | **Sphinx (`autodoc` + `napoleon`)** | â€¢ Industry standard for Python; parses Google-style docstrings & Python 3.11+ type hints.<br>â€¢ Supports ECB layer organization (`.rst`), full-text search, and source-code links (`viewcode`).<br>â€¢ Builds cleanly inside GitHub Actions CI. | â€¢ Initial `conf.py` and `.rst` setup takes slightly more effort than minimal tools. | **Selected** |
+| **Python Backend** | `pdoc` | â€¢ Zero-config HTML generation. | â€¢ Less customizable sectioning and weaker multi-layer architectural structuring. | Not selected |
+| **TypeScript Frontend** | **TypeDoc (TSDoc/JSDoc)** | â€¢ Natively parses `tsconfig.json` and TypeScript interfaces without duplicating types in `@param {type}` tags.<br>â€¢ Generates clean, searchable static HTML docs via `npm run docs`. | â€¢ Requires clean strict TypeScript compilation (`tsc`) to avoid type warnings. | **Selected** |
+| **TypeScript Frontend** | Plain `JSDoc` | â€¢ Widely known in legacy JavaScript projects. | â€¢ Poor support for modern TypeScript generics, unions, and React 19 TSX syntax. | Not selected |
+| **REST Contract** | **FastAPI OpenAPI / Swagger UI** | â€¢ Zero-drift interactive API testing directly at `/api/docs` and `/api/redoc` on live Vercel. | â€¢ Documents HTTP boundary only (does not document internal Control/Entity classes). | **Selected (Companion)** |
 
 ---
 
@@ -42,14 +42,14 @@ python -m pip install --only-binary=:all: -r requirements-dev.txt
 ```
 
 Installed documentation packages:
-* `sphinx>=7.4.7` — Core documentation generator.
-* `sphinx-rtd-theme>=2.0.0` — Responsive Read the Docs HTML theme.
+* `sphinx>=7.4.7` â€” Core documentation generator.
+* `sphinx-rtd-theme>=2.0.0` â€” Responsive Read the Docs HTML theme.
 
 ### 2.2 Configuration (`docs/source/conf.py`)
 `docs/source/conf.py` adds `../../backend` to `sys.path` and enables three core extensions:
-* `sphinx.ext.autodoc` — Imports PassDown modules and extracts docstrings & signatures automatically.
-* `sphinx.ext.napoleon` — Translates human-readable Google-style docstrings (`Args:`, `Returns:`, `Raises:`) into reStructuredText.
-* `sphinx.ext.viewcode` — Adds `[source]` links next to every documented class and function.
+* `sphinx.ext.autodoc` â€” Imports PassDown modules and extracts docstrings & signatures automatically.
+* `sphinx.ext.napoleon` â€” Translates human-readable Google-style docstrings (`Args:`, `Returns:`, `Raises:`) into reStructuredText.
+* `sphinx.ext.viewcode` â€” Adds `[source]` links next to every documented class and function.
 
 ```python
 """Sphinx Configuration for PassDown Source Code Documentation."""
@@ -59,7 +59,7 @@ import sys
 
 sys.path.insert(0, os.path.abspath("../../backend"))
 
-project = "PassDown — Academic Resource-Sharing Platform"
+project = "PassDown â€” Academic Resource-Sharing Platform"
 copyright = "2026, PassDown Engineering (IUB CSE 451)"
 author = "Tanjil Hasan Emon & PassDown Team"
 release = "1.0.0"
@@ -85,7 +85,7 @@ html_static_path = ["_static"]
 ```
 
 ### 2.3 ECB-Aligned Documentation Structure (`docs/source/`)
-Our `.rst` files mirror PassDown's **Entity–Control–Boundary (ECB)** architecture so evaluators can browse documentation by architectural layer:
+Our `.rst` files mirror PassDown's **Entityâ€“Controlâ€“Boundary (ECB)** architecture so evaluators can browse documentation by architectural layer:
 
 | File | Documented PassDown Modules |
 |---|---|
@@ -97,7 +97,7 @@ Our `.rst` files mirror PassDown's **Entity–Control–Boundary (ECB)** archite
 ### 2.4 Google-Style Docstring Conventions (Good vs. Bad Practice)
 
 ```python
-# Good Practice — Clear summary, Args, Returns, Raises & Python 3.11+ type annotations
+# Good Practice â€” Clear summary, Args, Returns, Raises & Python 3.11+ type annotations
 def validate_http_url(value: str) -> str:
     """Validate that an external academic resource URL uses http or https.
 
@@ -121,7 +121,7 @@ def validate_http_url(value: str) -> str:
         raise ValueError("URL must be a valid http or https link")
     return cleaned
 
-# Bad Practice — Missing docstring, no parameter/return documentation, no types
+# Bad Practice â€” Missing docstring, no parameter/return documentation, no types
 def validate_http_url(value):
     # validates url
     return value.strip()
@@ -138,10 +138,14 @@ cd backend
 sphinx-build -b html ../docs/source ../docs/build/html
 # Open docs/build/html/index.html in any browser
 ```
-This exact command also runs automatically in GitHub Actions (`.github/workflows/ci.yml` → `Build Sphinx HTML Source Code Documentation`) on every push.
+This exact command also runs automatically in GitHub Actions (`.github/workflows/ci.yml` â†’ `Build Sphinx HTML Source Code Documentation`) on every push.
 
 [6.1_sphinx_index.png]
+![Figure 6.1](https://raw.githubusercontent.com/wiki/tanjilhasanemon/PassDown-Academic-Resource-Platform/6.1_sphinx_index.png)
+
 > **Figure 6.1:** *Sphinx generated HTML index showing Entity, Control, and Boundary layers.*
+
+![Figure 6.2](https://raw.githubusercontent.com/wiki/tanjilhasanemon/PassDown-Academic-Resource-Platform/6.2_sphinx_module.png)
 
 > **[INSERT SCREENSHOT 6.2: Sphinx generated module page showing auto-extracted Google-style docstrings, parameter types, and `[source]` links]**
 
@@ -168,12 +172,12 @@ PassDown configures TypeDoc in `frontend/typedoc.json` to scan all exported Type
 Unlike legacy JavaScript JSDoc, TypeScript already declares types in signatures, so TSDoc comments focus on **intent, parameter behavior, return semantics, and error conditions** without redundant `{type}` clutter:
 
 ```tsx
-// Good Practice — Concise TSDoc comment paired with strict TypeScript types
+// Good Practice â€” Concise TSDoc comment paired with strict TypeScript types
 /**
  * Fetches paginated public courses from `/api/v1/courses` with optional search.
  *
  * @param q - Optional case-insensitive course code or title filter (e.g., `"CSE451"`).
- * @param limit - Maximum number of records per page (1–100, default `50`).
+ * @param limit - Maximum number of records per page (1â€“100, default `50`).
  * @returns Promise resolving to a paginated list of `CourseRead` items.
  */
 export async function listCourses(
@@ -186,7 +190,7 @@ export async function listCourses(
   return data;
 }
 
-// Bad Practice — Unstructured comment, untyped parameters, unclear return contract
+// Bad Practice â€” Unstructured comment, untyped parameters, unclear return contract
 // gets courses
 export async function listCourses(q: any, limit: any) {
   return apiClient.get("/courses");
@@ -202,6 +206,8 @@ npm run docs
 ```
 
 [6.3_typedoc_index.png]
+![Figure 6.3](https://raw.githubusercontent.com/wiki/tanjilhasanemon/PassDown-Academic-Resource-Platform/6.3_typedoc_index.png)
+
 > **Figure 6.3:** *TypeDoc generated HTML documentation for the React/TypeScript frontend.*
 
 ---
@@ -215,6 +221,8 @@ In addition to offline Sphinx and TypeDoc HTML manuals, FastAPI automatically co
 * **Raw OpenAPI JSON Schema:** `https://<your-vercel-url>/api/openapi.json`
 
 [6.4_swagger_api_docs.png]
+![Figure 6.4](https://raw.githubusercontent.com/wiki/tanjilhasanemon/PassDown-Academic-Resource-Platform/6.4_swagger_api_docs.png)
+
 > **Figure 6.4:** *Live FastAPI OpenAPI Swagger UI (/api/docs) on Vercel.*
 
 ---
@@ -232,7 +240,7 @@ In addition to offline Sphinx and TypeDoc HTML manuals, FastAPI automatically co
 ## 6. References
 1. Sphinx Official Documentation (`autodoc` & `napoleon`): https://www.sphinx-doc.org/en/master/
 2. Read the Docs Sphinx Theme: https://sphinx-rtd-theme.readthedocs.io/
-3. Google Python Style Guide — Docstrings: https://www.google.com/search?q=https://google.github.io/styleguide/pyguide.html%2338-comments-and-docstrings
+3. Google Python Style Guide â€” Docstrings: https://www.google.com/search?q=https://google.github.io/styleguide/pyguide.html%2338-comments-and-docstrings
 4. TypeDoc Official Documentation: https://typedoc.org/
 5. TSDoc Standard Specification: https://tsdoc.org/
 6. FastAPI OpenAPI & Interactive Docs: https://www.google.com/search?q=https://fastapi.tiangolo.com/features/%23automatic-docs
