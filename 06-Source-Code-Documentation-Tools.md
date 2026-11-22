@@ -140,7 +140,8 @@ sphinx-build -b html ../docs/source ../docs/build/html
 ```
 This exact command also runs automatically in GitHub Actions (`.github/workflows/ci.yml` → `Build Sphinx HTML Source Code Documentation`) on every push.
 
-> **[INSERT SCREENSHOT 6.1: Sphinx generated HTML index page (`docs/build/html/index.html`) showing Entity, Control, and Boundary layers]**
+[6.1_sphinx_index.png]
+> **Figure 6.1:** *Sphinx generated HTML index showing Entity, Control, and Boundary layers.*
 
 > **[INSERT SCREENSHOT 6.2: Sphinx generated module page showing auto-extracted Google-style docstrings, parameter types, and `[source]` links]**
 
@@ -200,7 +201,8 @@ npm run docs
 # Output: docs/frontend-docs/index.html
 ```
 
-> **[INSERT SCREENSHOT 6.3: TypeDoc generated HTML documentation (`docs/frontend-docs/index.html`) showing PassDown frontend modules and TypeScript interfaces]**
+[6.3_typedoc_index.png]
+> **Figure 6.3:** *TypeDoc generated HTML documentation for the React/TypeScript frontend.*
 
 ---
 
@@ -212,7 +214,8 @@ In addition to offline Sphinx and TypeDoc HTML manuals, FastAPI automatically co
 * **ReDoc Reference View:** `https://<your-vercel-url>/api/redoc`
 * **Raw OpenAPI JSON Schema:** `https://<your-vercel-url>/api/openapi.json`
 
-> **[INSERT SCREENSHOT 6.4: Live FastAPI Swagger UI (`/api/docs`) showing grouped Authentication, Courses, Core Materials, Contributions, Requests, Study Groups, and Admin endpoints]**
+[6.4_swagger_api_docs.png]
+> **Figure 6.4:** *Live FastAPI OpenAPI Swagger UI (/api/docs) on Vercel.*
 
 ---
 

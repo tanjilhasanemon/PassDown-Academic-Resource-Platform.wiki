@@ -72,44 +72,51 @@ flowchart TB
 * **Interactive States:** Loading skeletons while fetching; live `Online`/`Offline` API indicator; `"Showing X/Y"` counter; clear empty state with one-click **Reset Filters** button; plain-language error banner with **Retry** button.
 * **Nielsen Heuristics Applied:** **H1** (Live status pill & counts), **H2** (IUB course codes & semesters), **H3** (One-click filter reset), **H6** (Visible sidebar filters & `/` shortcut badge), **H7** (Grid/Table toggle, sort, keyboard accelerator), **H8** (Minimalist archival hierarchy).
 
-> **[INSERT SCREENSHOT 7.1: Public Course Catalog (`/`) in Light Mode showing 11 IUB courses, 5 departments, sidebar filters, and Online badge]**
+[7.1_catalog_light.png]
+> **Figure 7.1:** *Public Course Catalog (/) in Light Mode with Orientation Strip and Active Filter Chips.*
 
 ### Screen 2: Course Detail Hub (`/courses/:id`)
 * **Purpose:** Unified workspace for a single course (`CSE451 — Software Engineering`) organized into three tabbed sections: **Core Materials** (admin-verified), **Community Contributions** (`approved` only), and **Material Requests** (`open` / `fulfilled`).
 * **Interactive States:** Material-type filter pills (`All`, `Slides`, `Notes`, `Past Paper`, `Book`, `Other`); external links clearly marked with new-tab icons (`rel="noopener noreferrer"`); authenticated Student action drawers for submitting Contributions (`pending` notice) or Requests.
 * **Nielsen Heuristics Applied:** **H1** (`Pending` / `Approved` / `Open` / `Fulfilled` badges), **H2** (Academic resource categories), **H5** (URL scheme validation before submit), **H6** (Visible type filter pills), **H8** (Clear separation between official Core Materials and peer Contributions).
 
-> **[INSERT SCREENSHOT 7.2: Course Detail page (`/courses/:id`) showing Core Materials, Approved Contributions, type filter bar, and Requests]**
+[7.2_course_detail.png]
+> **Figure 7.2:** *Course Detail page (CSE451) showing Breadcrumbs, Core Materials, and Copy Link buttons.*
 
 ### Screen 3: Authentication — Sign In (`/login`) & Register (`/register`)
 * **Purpose:** Frictionless onboarding and login with inline validation, password visibility toggle, clear password policy hints, and plain-language recovery messages (e.g., invalid credentials, duplicate email, or temporary lockout guidance).
 * **Nielsen Heuristics Applied:** **H3** (Easy switch between Login/Register and back to Catalog), **H5** (Inline validation & disabled submit state while pending), **H9** (Plain-language error alerts explaining how to fix the input — never raw HTTP error codes).
 
-> **[INSERT SCREENSHOT 7.3: Sign In and Register screens showing accessible labels and inline validation feedback]**
+[7.3_auth_login.png]
+> **Figure 7.3:** *PassDown Sign In screen with accessible labels and validation.*
 
 ### Screen 4: Student Personal Dashboard (`/dashboard`)
 * **Purpose:** Self-service hub powered by `/api/v1/me*` displaying profile identity, display-name editor, password change form, active login sessions list (browser, IP, timestamp) with **Revoke Session** controls, and tables of the student's own Contributions (edit/withdraw while `pending`) and Requests (fulfill/delete).
 * **Nielsen Heuristics Applied:** **H1** (Live status of pending vs. approved submissions & active sessions), **H3** (Withdraw pending contribution & revoke forgotten device sessions), **H5** (Confirmation dialog before withdrawing or revoking).
 
-> **[INSERT SCREENSHOT 7.4: Student Dashboard (`/dashboard`) showing Profile, Active Sessions, and Personal Contributions/Requests]**
+[7.4_student_dashboard.png]
+> **Figure 7.4:** *Student Workspace (/dashboard) displaying Profile, Active Sessions, and personal submissions.*
 
 ### Screen 5: Collaborative Study Groups (`/groups`)
 * **Purpose:** Course-linked study group workspaces displaying group members, explicit permission badges (`Create`, `Edit`, `Assign`), and shared study resources with status toggles (`Open` / `Done`) and member assignment.
 * **Nielsen Heuristics Applied:** **H1** (Clear role/permission badges per member), **H4** (Consistent card layout matching Course Detail), **H5** (Disabled/hidden mutation buttons for members lacking `can_create`/`can_edit` permissions).
 
-> **[INSERT SCREENSHOT 7.5: Collaborative Study Groups page (`/groups`) showing CSE451 / CSE309 groups, member permissions, and shared resources]**
+[7.5_study_groups.png]
+> **Figure 7.5:** *Collaborative Study Groups (/groups) with per-member Create, Edit, and Assign permissions.*
 
 ### Screen 6: Admin Hub — Moderation, Courses, Users & Audit Logs (`/admin`)
 * **Purpose:** Role-restricted governance dashboard enabling Admins to approve/reject pending contributions in one click, manage Courses and Core Materials, search/ban/unban/promote users, inspect Security Overview telemetry, and export CSV audit trails.
 * **Nielsen Heuristics Applied:** **H1** (Pending moderation counters & live telemetry), **H5** (Confirmation modals before delete/ban/purge + server-enforced self-demotion guard), **H7** (Bulk operations, search/role/status filters, one-click CSV export), **H8** (Tabbed workspace preventing cognitive overload).
 
-> **[INSERT SCREENSHOT 7.6: Admin Hub (`/admin`) showing Moderation Queue, User Management, and Activity Audit Logs]**
+[7.6_admin_hub.png]
+> **Figure 7.6:** *Admin Hub (/admin) Moderation Queue, User Management, and Audit Logs.*
 
 ### Screen 7: Carbon Dark Mode & Mobile Responsive View (`375px`)
 * **Purpose:** Verifies WCAG contrast compliance in Carbon Dark Mode (`#0B0C0E`) and ergonomic single-column touch usability on mobile viewports with zero horizontal scrolling.
 * **Nielsen Heuristics Applied:** **H3 & H7** (User-controlled Light/Dark theme preference persisted cleanly), **H4** (Identical component hierarchy across themes and viewports), **H8** (Clean mobile spacing).
 
-> **[INSERT SCREENSHOT 7.7: PassDown Carbon Dark Mode (Desktop) and Mobile Responsive View (`375px` DevTools)]**
+[7.7_dark_and_mobile.png]
+> **Figure 7.7:** *Carbon Dark Mode and responsive mobile layout (375px / Quick Help modal).*
 
 ---
 
