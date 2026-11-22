@@ -1,32 +1,82 @@
-# Section 8: Nielsen's 10 Usability Heuristics Evaluation
+# PassDown
+## Nielsen's 10 Usability Heuristics Evaluation & Tools
 
-**Project:** PassDown — Academic Resource-Sharing Platform  
-**Course:** CSE 451 — Software Engineering, Independent University, Bangladesh (IUB)
+| Document field | Value |
+|---|---|
+| Document version | 2.0 — Final Production Usability Audit |
+| Course | CSE 451 — Software Engineering |
+| Institution | Independent University, Bangladesh (IUB) |
+| Project | PassDown — Academic Resource-Sharing Platform |
+| Authors | Tanjil Sarkar (`TS`, ID: `2312026`) & Tanjil Hasan Emon (`THE`, ID: `2331024`) |
+| Evaluated Live URL | `https://passdown-academic-resource-platform.vercel.app/` |
+| Evaluation Toolchain | **Google Lighthouse**, **WAVE Web Accessibility Tool**, **UX Check**, **Chrome DevTools Responsive Mode** |
 
-## 8.1 Heuristic Compliance Matrix
+---
 
-| # | Nielsen Usability Heuristic | Concrete Implementation in PassDown |
-| :--- | :--- | :--- |
-| **1** | **Visibility of System Status** | Live `Online`/`Offline` API status badge in the navbar, loading skeletons, status pills (`Pending`, `Approved`, `Open`, `Fulfilled`), and toast feedback. |
-| **2** | **Match Between System & Real World** | Familiar IUB academic terminology (`Course Code`, `Department`, `Semester Offered`, `Past Papers`, `Study Groups`). |
-| **3** | **User Control and Freedom** | Students can edit or withdraw their own `pending` contributions, reset search/department/level filters in one click, and revoke active sessions. |
-| **4** | **Consistency and Standards** | Uniform Swiss Academic Archive buttons, badges, typography, and external link indicators across all pages and Light/Dark themes. |
-| **5** | **Error Prevention** | Client + server validation for `http(s)://` URLs and required lengths, disabled submit states during requests, and admin self-demotion/ban guards. |
-| **6** | **Recognition Rather Than Recall** | Clickable department/level sidebar filters, material-type pills (`slides`, `notes`, `past_paper`, `book`, `other`), and keyboard shortcut (`/`) for search. |
-| **7** | **Flexibility and Efficiency of Use** | Instant `?q=` search, Grid vs. Table view toggle, bulk admin operations, and CSV exports for users/contributions/audit logs. |
-| **8** | **Aesthetic and Minimalist Design** | High-contrast archival layout with generous whitespace; Admin-only tabs and controls are hidden from Guests and Students. |
-| **9** | **Recognize, Diagnose & Recover from Errors** | Clear, specific messages for `401` expired sessions (auto-redirect/refresh), `403` permission blocks, `409` duplicate emails, and `422` field errors. |
-| **10** | **Help and Documentation** | Clear empty-state guidance, `/about` platform overview, inline form hints, and interactive `/api/docs` Swagger documentation. |
+## 1. Evaluation Methodology
 
-## 8.2 Usability & Accessibility Evaluation Tools Used
+To ensure PassDown delivers an intuitive, accessible academic experience (`NFR-06`, `NFR-07`), the team evaluated the live deployed interface against **Jakob Nielsen and Rolf Molich's 10 Usability Heuristics for User Interface Design** using a structured two-pass process:
 
-| Tool / Browser Plugin | What It Evaluates | Concrete Issues Identified & Fixed |
-| :--- | :--- | :--- |
-| **Google Lighthouse (Chrome DevTools)** | Performance, Accessibility, Best Practices, and SEO scores on live deployment. | Verified WCAG AA contrast ratios for Forest Emerald (`#0f5338`) on `#f5f4f0`, checked ARIA labels on icon-only theme/view buttons, and verified fast Vite bundle loading. |
-| **WAVE Web Accessibility Evaluation Tool** | Missing form labels, heading hierarchy (`h1` -> `h2` -> `h3`), contrast errors, and ARIA landmarks. | Confirmed every input field in Login, Register, and Contribution forms has an associated `<label>` and zero broken heading levels. |
-| **UX Check (Chrome Extension)** | Structured walkthrough against Jakob Nielsen's 10 Heuristics with severity ratings. | Highlighted the need for clear `Online`/`Offline` backend status visibility and explicit empty-state messages when filters match zero courses. |
-| **Chrome DevTools Device Toolbar** | Responsive layout testing at `375x812` (mobile) and `1440x900` (desktop). | Confirmed zero horizontal overflow on Course Catalog tables and forms across mobile and desktop viewports. |
+1. **Baseline Heuristic Inspection:** Evaluated all primary flows (Guest Catalogue browsing, Course Detail inspection, Student registration/login/dashboard, Study Groups collaboration, and Admin Hub moderation) using automated browser plugins and manual walkthroughs.
+2. **Targeted Redesign & Re-Verification:** Translated every detected usability gap into concrete React/TypeScript improvements (`Breadcrumbs.tsx`, `ConfirmModal.tsx`, `HelpShortcutsModal.tsx`, plain-language `extractErrorMessage()`, Quick Orientation Strip, Active Filter Chips, Copy Link buttons, and `/about` FAQ), deployed to Vercel, and re-audited with **Lighthouse** and **WAVE**.
 
-> **[INSERT SCREENSHOT 8.1: Google Lighthouse Audit report on live PassDown Vercel URL]**
+---
 
-> **[INSERT SCREENSHOT 8.2: WAVE Accessibility Evaluation or UX Check heuristic audit screenshot]**
+## 2. Complete Mapping Against Nielsen's 10 Usability Heuristics
+
+| # | Usability Heuristic | Concrete Implementation in PassDown | Source Modules |
+|---|---|---|---|
+| **H1** | **Visibility of System Status** | Top-of-viewport network progress bar during API calls, live `Ready`/`Offline` `/api/health` pill, semantic status badges (`Approved`, `Pending Review`, `Open Request`, `Fulfilled`), `"Showing X/Y"` catalog counters, active filter chips, and toast confirmation banners after every action. | `TopLoadingBar.tsx`, `Layout.tsx`, `Badge.tsx`, `ToastContext.tsx`, `CourseListPage.tsx` |
+| **H2** | **Match Between System & Real World** | Authentic IUB academic vocabulary (`Course Code`, `Department`, `Semester Offered`, `Lecture Slides`, `Past Paper`, `Study Groups`) rather than raw database keys or snake_case enum strings. | `Badge.tsx`, `CourseListPage.tsx`, `CourseDetailPage.tsx` |
+| **H3** | **User Control and Freedom** | Persistent **Breadcrumb navigation** (`Catalog › ...`) on all sub-pages, `Esc` key & backdrop-click exit on every modal, one-click removable filter chips + **Clear all**, edit/withdraw controls for own `pending` contributions, individual device session revocation, and instant Light/Dark theme toggle. | `Breadcrumbs.tsx`, `Modal.tsx`, `CourseListPage.tsx`, `DashboardPage.tsx` |
+| **H4** | **Consistency and Standards** | Unified **Swiss Academic Archive** CSS token system (`--bg`, `--surface`, `--accent`, `--border`) across all 11 pages and Light/Carbon Dark modes; consistent button hierarchy (Primary Emerald, Secondary Outlined, Destructive Red) and uniform external-link icons (`rel="noopener noreferrer"`). | `index.css`, `Layout.tsx`, `ConfirmModal.tsx` |
+| **H5** | **Error Prevention** | Reusable **`ConfirmModal`** guarding destructive Contribution and Request deletions with explicit warning text and Cancel/`Esc` exit; client + Pydantic v2 validation for `http(s)://` URLs and field lengths; disabled submit buttons while requests are in flight; server-side Admin self-demotion and admin-ban protection. | `ConfirmModal.tsx`, `CourseDetailPage.tsx`, `backend/schemas/*.py` |
+| **H6** | **Recognition Rather Than Recall** | Visible Department (`CSE`, `MAT`, `BBA`, `PHY`, `ENG`) and Course Level (`100`–`400`) filter rails, material-type pills (`Slides`, `Notes`, `Past Paper`, `Book`, `Other`), inline `/` and `?` keyboard hint badges, and visible Study Group permission checkboxes (`Create`, `Edit`, `Assign`). | `CourseListPage.tsx`, `CourseDetailPage.tsx`, `GroupsPage.tsx` |
+| **H7** | **Flexibility and Efficiency of Use** | Keyboard accelerators (`/` focuses search, `?` opens Help & Shortcuts modal, `Esc` closes modals), one-click **Copy** link buttons beside every study resource, Card Grid vs. Table view toggle, bulk Admin operations, and one-click CSV exports. | `Layout.tsx`, `CourseListPage.tsx`, `CourseDetailPage.tsx`, `AdminActivityTab.tsx` |
+| **H8** | **Aesthetic and Minimalist Design** | Editorial whitespace with restrained typography (`Plus Jakarta Sans` + `JetBrains Mono`), high-contrast archival palette (`#F5F4F0` / `#0B0C0E` + `#0F5338`), and role-guarded navigation that hides Admin Hub tabs from Guests and Students. | `index.css`, `Layout.tsx`, `CourseListPage.tsx` |
+| **H9** | **Help Users Recognize, Diagnose, and Recover from Errors** | Centralized `extractErrorMessage()` converts raw Axios/HTTP failures (`401`, `403`, `404`, `409`, `422`, `423`, `500`, `ERR_NETWORK`) into plain-language diagnostic messages with actionable recovery steps (e.g., **Retry** button, re-sign-in prompt, or field-specific hints). | `api/client.ts`, `CourseListPage.tsx`, `LoginPage.tsx` |
+| **H10** | **Help and Documentation** | Always-accessible **`?` Quick Help & Keyboard Shortcuts** modal from the top navbar (or `?` key), a 3-pillar **Quick Orientation Strip** on the homepage, a task-oriented **Quick Start & FAQ** section on `/about`, helpful empty states, and interactive `/api/docs` Swagger documentation. | `HelpShortcutsModal.tsx`, `AboutPage.tsx`, `CourseListPage.tsx` |
+
+---
+
+## 3. Evaluation Tools & Plugins Used
+
+| Evaluation Tool / Plugin | Category | How It Evaluates the UI & Helps Identify/Fix Issues |
+|---|---|---|
+| **Google Lighthouse** *(Chrome DevTools)* | Automated Performance, Accessibility, Best Practices & SEO Auditor | Audits live production page loads in an Incognito browser, measuring WCAG color contrast, ARIA button labels (`aria-label` on icon-only `?` and Theme buttons), tap-target sizing, semantic landmarks (`<header>`, `<nav>`, `<main>`, `<footer>`), and Vite bundle speed. |
+| **WAVE Web Accessibility Evaluation Tool** *(`wave.webaim.org`)* | Automated Accessibility & Structure Inspector | Scans live DOM markup for missing form `<label>` associations, contrast errors, skipped heading levels (`h1` -> `h2`), and empty links/buttons — enabling immediate fixes to icon buttons and breadcrumb ARIA attributes (`aria-current="page"`). |
+| **UX Check** *(Chrome Extension)* | Guided Nielsen 10-Heuristic Walkthrough | Lets evaluators annotate live screens directly against Jakob Nielsen's 10 Heuristics with severity ratings (`0` = No issue to `4` = Usability catastrophe), highlighting missing delete confirmations (`H5`) and raw error codes (`H9`). |
+| **Chrome DevTools Device Toolbar** | Responsive Viewport Simulator | Simulates mobile (`375×812` / `390×844`), tablet (`768px`), and desktop (`1440×900`) screens to catch horizontal overflow, wrapped navbar buttons, or clipped filter rails (`NFR-07`). |
+
+---
+
+## 4. Concrete Usability Issues Identified & Fixed (Before vs. After)
+
+| # | Heuristic Violated | Issue Identified During Evaluation | Corrective UI Fix Implemented |
+|---|---|---|---|
+| **1** | **H5 — Error Prevention** | Clicking the Trash icon on a Contribution or Request inside `CourseDetailPage.tsx` deleted the record immediately with zero confirmation step. | Built and wired `ConfirmModal.tsx` into all Contribution and Request delete actions with explicit item title warning, `Cancel`/`Esc` exit, and submitting lock. |
+| **2** | **H9 — Error Recovery** | Network or server failures surfaced raw Axios messages (`"Request failed with status code 500"`), giving students no explanation or recovery path. | Upgraded `extractErrorMessage()` in `frontend/src/api/client.ts` to map every HTTP status (`401`–`500` & `ERR_NETWORK`) into plain-language guidance paired with **Retry** / **Sign In** actions. |
+| **3** | **H3 — User Control & Freedom** | Deep pages (`/courses/:id`, `/groups`, `/dashboard`, `/admin/*`) lacked hierarchical orientation, and active catalog filters had no quick individual clear chips. | Added accessible `Breadcrumbs.tsx` across all sub-routes in `Layout.tsx` and removable **Active Filter Chips** + **Clear all** in `CourseListPage.tsx`. |
+| **4** | **H7 — Flexibility & Efficiency** | Students wanting to share a lecture slide or past-paper link with classmates had to open the external tab first and copy from the URL bar. | Added one-click **Copy** buttons beside every Core Material and Approved Contribution with instant clipboard toast feedback (`H1`). |
+| **5** | **H10 — Help & Documentation** | First-time Guests had no in-app quick-start explanation of how Core Materials, Moderated Contributions, and Study Groups relate, nor a visible shortcut guide. | Added the 3-pillar **Quick Orientation Strip** on `/`, the **`?` Help & Shortcuts Modal** (`HelpShortcutsModal.tsx`), and the **Quick Start & FAQ** section on `/about`. |
+| **6** | **H4 — Consistency & Accessibility** | Icon-only navbar buttons lacked explicit accessible names and tooltips for screen readers flagged during WAVE/Lighthouse checks. | Added explicit `aria-label`, `title`, and `aria-hidden="true"` attributes on decorative icons across `Layout.tsx`, `Breadcrumbs.tsx`, and `ConfirmModal.tsx`. |
+
+---
+
+## 5. Live Evaluation Audit Screenshots
+
+
+> **Figure 8.1 (`8.1_lighthouse_audit.png`):** *Google Lighthouse audit run against the live Vercel deployment (`https://passdown-academic-resource-platform.vercel.app/`), validating Performance, Accessibility, Best Practices, and SEO.*
+
+
+> **Figure 8.2 (`8.2_wave_audit.png`):** *WAVE Web Accessibility Evaluation summary verifying clean heading structure, labeled form controls, and WCAG AA color contrast.*
+
+---
+
+## 6. References
+1. Jakob Nielsen & Rolf Molich — *10 Usability Heuristics for User Interface Design* (Nielsen Norman Group): https://www.nngroup.com/articles/ten-usability-heuristics/
+2. Google Lighthouse Documentation: https://developer.chrome.com/docs/lighthouse/overview/
+3. WebAIM WAVE Accessibility Evaluation Tool: https://wave.webaim.org/
+4. W3C Web Content Accessibility Guidelines (WCAG 2.1): https://www.w3.org/TR/WCAG21/
+
+---
