@@ -1,12 +1,12 @@
-﻿# PassDown
-## Unit Testing â€” Test Coverage and Quality
+# PassDown
+## Unit Testing — Test Coverage and Quality
 
 | Document field | Value |
 |---|---|
-| Document version | 2.0 â€” Final Production Testing & Coverage Report |
-| Course | CSE 451 â€” Software Engineering |
+| Document version | 2.0 — Final Production Testing & Coverage Report |
+| Course | CSE 451 — Software Engineering |
 | Institution | Independent University, Bangladesh (IUB) |
-| Project | PassDown â€” Academic Resource-Sharing Platform |
+| Project | PassDown — Academic Resource-Sharing Platform |
 | Authors | Tanjil Hasan Emon (`THE`, ID: `2331024`) & Md Jawad Abdullah (`MJA`, ID: `2230325`) |
 | Test Framework | **Pytest `>=8.3.3`**, **pytest-cov `>=5.0.0`**, **FastAPI `TestClient` (`httpx`)** |
 | Automated Suite Size | **21 Automated Tests Passing** across 3 Suites (`100.0%` Docstring Coverage Gate) |
@@ -48,7 +48,7 @@ To prove genuine test quality beyond simple "happy-path" checks, PassDown's 21 a
 | `test_normal_public_course_catalog_and_search` | `FR-03` | Unauthenticated Guest lists courses and filters accurately via `GET /api/v1/courses?q=<code>`. |
 | `test_normal_register_and_view_me_profile_without_password_hash` | `FR-01` | Public signup creates `role="student"` (`201`) and `GET /api/v1/me` strictly omits `password_hash`. |
 | `test_normal_admin_course_and_material_lifecycle` | `FR-04`, `FR-06` | Admin creates a course (`201`), attaches a Core Material (`201`), verifies public listing (`200`), and deletes both (`204`). |
-| `test_normal_contribution_submission_and_request_flow` | `FR-07`â€“`FR-12` | Student submits `pending` Contribution (`201`), Admin approves it via `PATCH /status` (`200`), Student posts a Material Request (`201`), and Admin cleans up. |
+| `test_normal_contribution_submission_and_request_flow` | `FR-07`–`FR-12` | Student submits `pending` Contribution (`201`), Admin approves it via `PATCH /status` (`200`), Student posts a Material Request (`201`), and Admin cleans up. |
 | `test_login_refresh_and_logout_flow` | `FR-02` / `NFR-02` | Login issues access + refresh tokens; `/auth/refresh` rotates token and invalidates old token (`401`); `/auth/logout` revokes session (`204`) so subsequent refresh returns `401`. |
 
 ### 2.2 Boundary Conditions (Edge Limits & Fine-Grained Permission Boundaries)
@@ -83,7 +83,7 @@ To prove genuine test quality beyond simple "happy-path" checks, PassDown's 21 a
 ## 3. Representative Automated Test Code (All 4 Categories)
 
 ```python
-# 1. NORMAL CASE â€” Refresh Token Rotation & Server-Side Logout (test_security_rbac.py)
+# 1. NORMAL CASE — Refresh Token Rotation & Server-Side Logout (test_security_rbac.py)
 def test_login_refresh_and_logout_flow():
     tokens = _login("student@passdown.edu", "Student1234")
     ref = client.post("/api/v1/auth/refresh", json={"refresh_token": tokens["refresh_token"]})
@@ -100,14 +100,14 @@ def test_login_refresh_and_logout_flow():
     assert out.status_code == 204
     assert client.post("/api/v1/auth/refresh", json={"refresh_token": rotated["refresh_token"]}).status_code == 401
 
-# 2. BOUNDARY CONDITION â€” Empty Search Result (test_full_platform_api.py)
+# 2. BOUNDARY CONDITION — Empty Search Result (test_full_platform_api.py)
 def test_boundary_empty_search_returns_empty_list() -> None:
     """Verifies searching for a nonexistent course returns 200 with empty items list."""
     res = client.get("/api/v1/courses?q=NONEXISTENT_COURSE_99999")
     assert res.status_code == 200
     assert res.json()["items"] == []
 
-# 3. INVALID INPUT â€” XSS URL Rejection (test_full_platform_api.py)
+# 3. INVALID INPUT — XSS URL Rejection (test_full_platform_api.py)
 def test_invalid_non_https_material_url_rejected() -> None:
     """Verifies non-HTTPS or malformed URLs are rejected when adding materials."""
     admin_headers = _auth_header("admin@passdown.edu", "Admin1234")
@@ -119,7 +119,7 @@ def test_invalid_non_https_material_url_rejected() -> None:
     )
     assert res.status_code == 422
 
-# 4. EXCEPTIONAL SITUATION â€” Corrupted Argon2id Hash Resilience (test_full_platform_api.py)
+# 4. EXCEPTIONAL SITUATION — Corrupted Argon2id Hash Resilience (test_full_platform_api.py)
 def test_exception_verify_password_corrupted_hash_returns_false() -> None:
     """Verifies verify_password handles corrupted password hashes without crashing."""
     assert verify_password("AnyPassword123!", "corrupted-hash-value") is False

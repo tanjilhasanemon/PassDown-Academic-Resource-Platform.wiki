@@ -1,12 +1,12 @@
-﻿# PassDown
+# PassDown
 ## Coding Standards and Guidelines
 
 | Document field | Value |
 |---|---|
-| Document version | 2.0 â€” Final Production Standard |
-| Course | CSE 451 â€” Software Engineering |
+| Document version | 2.0 — Final Production Standard |
+| Course | CSE 451 — Software Engineering |
 | Institution | Independent University, Bangladesh (IUB) |
-| Project | PassDown â€” Academic Resource-Sharing Platform |
+| Project | PassDown — Academic Resource-Sharing Platform |
 | Authors | Tanjil Hasan Emon (`THE`, ID: `2331024`) & Tanjil Sarkar (`TS`, ID: `2312026`) |
 | Stack Covered | Python 3.11+ / FastAPI (Backend) & TypeScript 7 / React 19 (Frontend) |
 | Enforcement Toolchain | Ruff, Bandit (`-ll`), Pytest Docstring Gate (`100%`), TypeScript Strict (`tsc`), GitHub CodeQL |
@@ -15,11 +15,11 @@
 
 ## 1. Purpose & Enforcement Philosophy
 
-Consistent coding standards eliminate stylistic friction across a 4-developer team, prevent security defects before code review, and guarantee that automated documentation tools (**Sphinx** and **TypeDoc**) parse every module cleanly. In PassDown, coding standards are **not merely advisory guidelines** â€” they are enforced automatically on every push and Pull Request through **GitHub Actions** (`.github/workflows/ci.yml`) and **GitHub CodeQL** (`.github/workflows/codeql.yml`).
+Consistent coding standards eliminate stylistic friction across a 4-developer team, prevent security defects before code review, and guarantee that automated documentation tools (**Sphinx** and **TypeDoc**) parse every module cleanly. In PassDown, coding standards are **not merely advisory guidelines** — they are enforced automatically on every push and Pull Request through **GitHub Actions** (`.github/workflows/ci.yml`) and **GitHub CodeQL** (`.github/workflows/codeql.yml`).
 
 ---
 
-## 2. Backend Coding Standard â€” Python 3.11+ & FastAPI
+## 2. Backend Coding Standard — Python 3.11+ & FastAPI
 
 PassDown's backend strictly follows **PEP 8** and the **Google Python Style Guide**, enforced via **Ruff** and **Bandit**.
 
@@ -104,7 +104,7 @@ passwordHasher = PasswordHasher()   # Exposes internal singleton with camelCase
 
 #### 1. Indentation, Line Length & Spacing
 * **Indentation:** Strictly 4 spaces per level (never tabs).
-* **Line Length:** Maximum `100â€“120` characters; wrap long function signatures cleanly across lines with trailing commas.
+* **Line Length:** Maximum `100–120` characters; wrap long function signatures cleanly across lines with trailing commas.
 * **Blank Lines:** Two blank lines between top-level functions/classes; one blank line between methods inside a class; one trailing newline at EOF.
 * **Spaces:** Single space around binary operators (`=`, `==`, `>=`) and after commas; no spaces inside parentheses/brackets.
 
@@ -191,7 +191,7 @@ def validate_http_url(value):
 
 ---
 
-## 3. Frontend Coding Standard â€” TypeScript 7 & React 19
+## 3. Frontend Coding Standard — TypeScript 7 & React 19
 
 PassDown's frontend follows **TypeScript Strict Mode** and modern **Airbnb React/TypeScript** conventions, enforced automatically on every push via `tsc && vite build`.
 
@@ -209,7 +209,7 @@ PassDown's frontend follows **TypeScript Strict Mode** and modern **Airbnb React
 
 #### 1. Formatting & Braces
 * **Indentation:** 2 spaces per level.
-* **Line Length:** Target `80â€“100` characters.
+* **Line Length:** Target `80–100` characters.
 * **Semicolons & Braces:** Always terminate statements with semicolons; use One True Brace Style (`1tbs`) with curly braces even on single-line conditionals.
 
 ```tsx
@@ -275,17 +275,17 @@ export async function listCourses(q?: string, limit = 50): Promise<PaginatedResp
 
 | Standard / Tool | Pros | Cons |
 |---|---|---|
-| **PEP 8 + Google Style + Ruff + Bandit *(Selected)*** | â€¢ Ultra-fast Rust-based linter (10â€“100Ã— faster than Flake8/Pylint).<br>â€¢ Combines syntax, unused imports (`F401`), bugbear, and auto-fix (`--fix`) in one tool.<br>â€¢ Pairs seamlessly with Bandit security scanning and Sphinx Google-style docstrings. | â€¢ Requires explicit rule selection (`--select E9,F`) to balance strictness during rapid sprints. |
-| **Flake8 + isort + Black** | â€¢ Mature ecosystem with broad plugin support. | â€¢ Requires maintaining 3â€“4 separate tools and config files; slower in CI pipelines. |
-| **Pylint** | â€¢ Deep semantic checks and numeric quality score. | â€¢ Slow execution and high false-positive rate on FastAPI/SQLAlchemy dynamic attributes. |
+| **PEP 8 + Google Style + Ruff + Bandit *(Selected)*** | • Ultra-fast Rust-based linter (10–100× faster than Flake8/Pylint).<br>• Combines syntax, unused imports (`F401`), bugbear, and auto-fix (`--fix`) in one tool.<br>• Pairs seamlessly with Bandit security scanning and Sphinx Google-style docstrings. | • Requires explicit rule selection (`--select E9,F`) to balance strictness during rapid sprints. |
+| **Flake8 + isort + Black** | • Mature ecosystem with broad plugin support. | • Requires maintaining 3–4 separate tools and config files; slower in CI pipelines. |
+| **Pylint** | • Deep semantic checks and numeric quality score. | • Slow execution and high false-positive rate on FastAPI/SQLAlchemy dynamic attributes. |
 
 ### 4.2 TypeScript / React Frontend Standards Comparison
 
 | Standard / Tool | Pros | Cons |
 |---|---|---|
-| **TypeScript Strict (`tsc`) + Airbnb React/TS *(Selected)*** | â€¢ Catches type, nullability, and API contract bugs at compile time before runtime.<br>â€¢ Native Vite 8 + React 19 JSX support and zero runtime overhead.<br>â€¢ Pairs cleanly with TypeDoc and GitHub CodeQL JS/TS analysis. | â€¢ Slightly stricter upfront typing effort for beginners. |
-| **JavaScript Standard Style** | â€¢ Zero-configuration setup; opinionated defaults. | â€¢ Rigid (no semicolons) and lacks native TypeScript type-checking depth. |
-| **Google JavaScript Style Guide** | â€¢ Clean readability rules backed by Google's large codebase. | â€¢ Less widely adopted for modern React 19 + TypeScript component patterns. |
+| **TypeScript Strict (`tsc`) + Airbnb React/TS *(Selected)*** | • Catches type, nullability, and API contract bugs at compile time before runtime.<br>• Native Vite 8 + React 19 JSX support and zero runtime overhead.<br>• Pairs cleanly with TypeDoc and GitHub CodeQL JS/TS analysis. | • Slightly stricter upfront typing effort for beginners. |
+| **JavaScript Standard Style** | • Zero-configuration setup; opinionated defaults. | • Rigid (no semicolons) and lacks native TypeScript type-checking depth. |
+| **Google JavaScript Style Guide** | • Clean readability rules backed by Google's large codebase. | • Less widely adopted for modern React 19 + TypeScript component patterns. |
 
 ---
 
@@ -323,9 +323,9 @@ npm run build
 
 ### Step 3: VS Code Real-Time Enforcement (Recommended Extensions)
 Install these official VS Code extensions for instant inline squiggly diagnostics on save:
-1. **Ruff** (`charliermarsh.ruff`) â€” live Python linting & auto-fix on save.
-2. **Python / Pylance** (`ms-python.vscode-pylance`) â€” real-time type annotation verification.
-3. **ESLint** (`dbaeumer.vscode-eslint`) & **Prettier** (`esbenp.prettier-vscode`) â€” live TypeScript/React checks.
+1. **Ruff** (`charliermarsh.ruff`) — live Python linting & auto-fix on save.
+2. **Python / Pylance** (`ms-python.vscode-pylance`) — real-time type annotation verification.
+3. **ESLint** (`dbaeumer.vscode-eslint`) & **Prettier** (`esbenp.prettier-vscode`) — live TypeScript/React checks.
 
 ```json
 // .vscode/settings.json
@@ -351,16 +351,16 @@ Every push to `main`, `develop`, or `feat/**` automatically executes Ruff, Bandi
 
 ### Example 1: Ruff Catching Unused Imports (`F401`)
 ```python
-# Before (Flagged by Ruff F401 in CI â€” backend/api/v1/admin_ops.py:6)
+# Before (Flagged by Ruff F401 in CI — backend/api/v1/admin_ops.py:6)
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response, Security, status
 
-# After (Clean â€” Passed Ruff with 0 warnings)
+# After (Clean — Passed Ruff with 0 warnings)
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, Security, status
 ```
 
 ### Example 2: Bandit Catching Insecure Temporary Path (`B108`)
 ```python
-# Before (Flagged by Bandit B108 Medium Severity â€” backend/core/config.py:16)
+# Before (Flagged by Bandit B108 Medium Severity — backend/core/config.py:16)
 return "sqlite:////tmp/passdown.db"
 
 # After (Resolved with Python standard tempfile module)
@@ -374,11 +374,11 @@ return f"sqlite:///{Path(tempfile.gettempdir()) / 'passdown.db'}"
 ---
 
 ## 7. References
-1. PEP 8 â€” Style Guide for Python Code: https://peps.python.org/pep-0008/
+1. PEP 8 — Style Guide for Python Code: https://peps.python.org/pep-0008/
 2. Google Python Style Guide (Docstrings & Conventions): https://google.github.io/styleguide/pyguide.html
 3. Astral Ruff Linter & Formatter Documentation: https://docs.astral.sh/ruff/
 4. PyCQA Bandit Security Linter Documentation: https://bandit.readthedocs.io/
-5. TypeScript Compiler Strict Mode Handbook: https://www.google.com/search?q=https://www.typescriptlang.org/tsconfig/%23strict
+5. TypeScript Compiler Strict Mode Handbook: https://www.typescriptlang.org/tsconfig/%23strict
 6. Airbnb JavaScript & React/TypeScript Style Guide: https://github.com/airbnb/javascript
 7. GitHub CodeQL Security Scanning Documentation: https://codeql.github.com/docs/
 

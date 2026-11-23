@@ -1,12 +1,12 @@
-﻿# PassDown
+# PassDown
 ## Evidence of Usage of Git and Continuous Integration (CI/CD)
 
 | Document field | Value |
 |---|---|
-| Document version | 2.0 â€” Final Production Version Control & CI/CD Evidence |
-| Course | CSE 451 â€” Software Engineering |
+| Document version | 2.0 — Final Production Version Control & CI/CD Evidence |
+| Course | CSE 451 — Software Engineering |
 | Institution | Independent University, Bangladesh (IUB) |
-| Project | PassDown â€” Academic Resource-Sharing Platform |
+| Project | PassDown — Academic Resource-Sharing Platform |
 | Author | Tanjil Hasan Emon (`THE`, ID: `2331024`) |
 | Main Repository | `https://github.com/tanjilhasanemon/PassDown-Academic-Resource-Platform` |
 | Live Deployment | `https://passdown-academic-resource-platform.vercel.app/` |
@@ -36,7 +36,7 @@ Every commit follows the **Conventional Commits** specification so version histo
 
 ### 1.3 Pull Request Governance (`.github/pull_request_template.md`)
 Every Pull Request uses a standardized repository template requiring:
-1. Summary of changes and linked SRS requirement ID (`FR-01`â€“`FR-12`).
+1. Summary of changes and linked SRS requirement ID (`FR-01`–`FR-12`).
 2. Confirmation that local Ruff, Bandit, Pytest, and `npm run typecheck` checks passed.
 3. Security and UI verification (no committed `.env` secrets, responsive desktop/mobile check).
 
@@ -66,8 +66,8 @@ flowchart LR
 
 | Workflow / Job | Runtime | Verification Commands | Typical Duration |
 |---|---|---|---|
-| **Backend Code Review, Unit Tests & Sphinx Docs** | `ubuntu-latest` / Python `3.11` | `ruff check --select E9,F .` Â· `bandit -r ... -ll` Â· `pytest -v --cov=.` Â· `sphinx-build -b html` | ~41s |
-| **Frontend TypeScript Check & Vite Build** | `ubuntu-latest` / Node.js `22` | `npm install` Â· `npm run build` (`tsc && vite build`) | ~11s |
+| **Backend Code Review, Unit Tests & Sphinx Docs** | `ubuntu-latest` / Python `3.11` | `ruff check --select E9,F .` · `bandit -r ... -ll` · `pytest -v --cov=.` · `sphinx-build -b html` | ~41s |
+| **Frontend TypeScript Check & Vite Build** | `ubuntu-latest` / Node.js `22` | `npm install` · `npm run build` (`tsc && vite build`) | ~11s |
 | **CodeQL Automated Code Review (Python)** | GitHub Security Runner | Semantic vulnerability & taint analysis across `backend/` | ~58s |
 | **CodeQL Automated Code Review (JS/TS)** | GitHub Security Runner | Semantic XSS, injection & client security scan across `frontend/` | ~60s |
 | **Vercel Services Production Build** | Vercel `iad1` (`vercel.json`) | Builds `backend` (FastAPI `main:app`) + `frontend` (Vite) onto one HTTPS URL | ~45s |

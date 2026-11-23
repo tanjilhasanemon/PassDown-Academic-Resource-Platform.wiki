@@ -1,8 +1,8 @@
-﻿# PassDown â€” Academic Resource-Sharing Platform
+# PassDown — Academic Resource-Sharing Platform
 
 > *"Browse university courses, share peer-verified study materials, collaborate in study groups, and fulfill academic resource requests."*
 
-**Course:** CSE 451 â€” Software Engineering  
+**Course:** CSE 451 — Software Engineering  
 **Institution:** Department of Computer Science & Engineering, Independent University, Bangladesh (IUB)  
 **Main Repository:** [github.com/tanjilhasanemon/PassDown-Academic-Resource-Platform](https://github.com/tanjilhasanemon/PassDown-Academic-Resource-Platform)  
 **Submission Date:** November 2026
@@ -11,10 +11,10 @@
 
 | Role | Full Name | Initials | Student ID | Primary Scope |
 | :--- | :--- | :---: | :---: | :--- |
-| **Member 1 (Team Lead)** | Tanjil Hasan Emon | `THE` | `2331024` | FR-01, FR-02, FR-03 â€” Auth, RBAC/JWT Security, CI/CD, Deployment, Docs |
-| **Member 2** | Tanjil Sarkar | `TS` | `2312026` | FR-04, FR-05, FR-06 â€” Course Catalogue Admin, Filtering & Core Materials |
-| **Member 3** | Md Jawad Abdullah | `MJA` | `2230325` | FR-07, FR-08, FR-09 â€” Community Contributions & Moderation Queue |
-| **Member 4** | S M Mashraful Islam | `SMMI` | `2230836` | FR-10, FR-11, FR-12 â€” Resource Requests, Study Groups & Admin Audit Hub |
+| **Member 1 (Team Lead)** | Tanjil Hasan Emon | `THE` | `2331024` | FR-01, FR-02, FR-03 — Auth, RBAC/JWT Security, CI/CD, Deployment, Docs |
+| **Member 2** | Tanjil Sarkar | `TS` | `2312026` | FR-04, FR-05, FR-06 — Course Catalogue Admin, Filtering & Core Materials |
+| **Member 3** | Md Jawad Abdullah | `MJA` | `2230325` | FR-07, FR-08, FR-09 — Community Contributions & Moderation Queue |
+| **Member 4** | S M Mashraful Islam | `SMMI` | `2230836` | FR-10, FR-11, FR-12 — Resource Requests, Study Groups & Admin Audit Hub |
 
 ## Wiki Directory (12 Required Sections)
 

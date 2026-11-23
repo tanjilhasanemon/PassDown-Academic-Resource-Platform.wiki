@@ -1,12 +1,12 @@
-﻿# PassDown
+# PassDown
 ## Software Design Specification (SDS)
 
 | Document field | Value |
 |---|---|
-| Document version | 2.0 â€” Final Production Submission |
-| Course | CSE 451 â€” Software Engineering |
+| Document version | 2.0 — Final Production Submission |
+| Course | CSE 451 — Software Engineering |
 | Institution | Independent University, Bangladesh (IUB) |
-| Project | PassDown â€” Academic Resource-Sharing Platform |
+| Project | PassDown — Academic Resource-Sharing Platform |
 | Baseline Reference | PassDown Software Requirements Specification (SRS v2.0) |
 | Repository | `https://github.com/tanjilhasanemon/PassDown-Academic-Resource-Platform` |
 | Submission date | November 2026 |
@@ -27,12 +27,12 @@
 ### 1.1 Purpose
 This Software Design Specification (SDS) translates the approved requirements baseline in **PassDown SRS v2.0** into concrete architectural, behavioral, data-flow, relational, security, and user-interface blueprints aligned 100% with the live production codebase:
 
-1. **Architectural Pattern Design (Â§2):** Entityâ€“Controlâ€“Boundary (ECB) 4-tier architecture deployed as a unified **Vercel Services** project (`backend` FastAPI + `frontend` Vite) backed by **Supabase PostgreSQL**.
-2. **UML Use Case Model & Complete Narratives (Â§3):** Full actor-to-use-case diagram plus structured narratives for all 14 core use cases (`UC-01` through `UC-14`) mapped directly to `FR-01`â€“`FR-12`.
-3. **Hierarchical Data Flow Diagrams (Â§4):** DFD Level 0 (Context Diagram), DFD Level 1 (5 Subsystems & 5 Data Store Groups), and DFD Level 2 (Authentication/Session Rotation, Contribution Moderation, and Request/Group Workflows).
-4. **UML Behavioral State Transition Diagrams (Â§5):** Formal state machines with guard conditions for `Contribution`, `MaterialRequest`, and `UserSession / Account Lockout`.
-5. **Relational Database Schema & ER Diagram (Â§6):** Exact 10-table SQLAlchemy 2.0 ORM schema (`app_user`, `user_session`, `course`, `core_material`, `contribution`, `request`, `study_group`, `study_group_member`, `study_group_resource`, `audit_log`).
-6. **UI Screen Architecture & Jakob Nielsen's 10 Usability Heuristics (Â§7):** Swiss Academic Archive route map, light/dark token architecture, and heuristic compliance matrix.
+1. **Architectural Pattern Design (§2):** Entity–Control–Boundary (ECB) 4-tier architecture deployed as a unified **Vercel Services** project (`backend` FastAPI + `frontend` Vite) backed by **Supabase PostgreSQL**.
+2. **UML Use Case Model & Complete Narratives (§3):** Full actor-to-use-case diagram plus structured narratives for all 14 core use cases (`UC-01` through `UC-14`) mapped directly to `FR-01`–`FR-12`.
+3. **Hierarchical Data Flow Diagrams (§4):** DFD Level 0 (Context Diagram), DFD Level 1 (5 Subsystems & 5 Data Store Groups), and DFD Level 2 (Authentication/Session Rotation, Contribution Moderation, and Request/Group Workflows).
+4. **UML Behavioral State Transition Diagrams (§5):** Formal state machines with guard conditions for `Contribution`, `MaterialRequest`, and `UserSession / Account Lockout`.
+5. **Relational Database Schema & ER Diagram (§6):** Exact 10-table SQLAlchemy 2.0 ORM schema (`app_user`, `user_session`, `course`, `core_material`, `contribution`, `request`, `study_group`, `study_group_member`, `study_group_resource`, `audit_log`).
+6. **UI Screen Architecture & Jakob Nielsen's 10 Usability Heuristics (§7):** Swiss Academic Archive route map, light/dark token architecture, and heuristic compliance matrix.
 
 ### 1.2 Design Goals & Principles
 - **Defense-in-Depth Security:** UI route guards improve usability, while every authentication, OAuth2 scope, ownership, and Study Group permission check is strictly enforced in the backend Control layer.
@@ -42,7 +42,7 @@ This Software Design Specification (SDS) translates the approved requirements ba
 
 ---
 
-## 2. Architectural Design â€” Entityâ€“Controlâ€“Boundary (ECB) Pattern
+## 2. Architectural Design — Entity–Control–Boundary (ECB) Pattern
 
 ### 2.1 System Architecture Diagram
 
@@ -98,7 +98,7 @@ flowchart LR
     Student(["Student<br/>(Authenticated)"])
     Admin(["Admin<br/>(Platform Curator)"])
 
-    subgraph PassDown["PassDown â€” Academic Resource-Sharing Platform"]
+    subgraph PassDown["PassDown — Academic Resource-Sharing Platform"]
         UC01(["UC-01: Register Student Account (FR-01)"])
         UC02(["UC-02: Manage Own Profile, Password & Sessions (FR-01)"])
         UC03(["UC-03: Login, Rotate Refresh Token & Logout (FR-02)"])
@@ -148,7 +148,7 @@ flowchart LR
 
 ### 3.2 Complete Use Case Narratives (`UC-01` through `UC-14`)
 
-#### UC-01: Register Student Account *(Linked to FR-01 â€” Owner: `THE`)*
+#### UC-01: Register Student Account *(Linked to FR-01 — Owner: `THE`)*
 - **Primary Actor:** Guest (Prospective Student).
 - **Preconditions:** Visitor has an email address not yet registered in `app_user`.
 - **Main Success Scenario:**
@@ -162,7 +162,7 @@ flowchart LR
   - *Injected `"role": "admin"` field:* Silently ignored by Pydantic (`extra="ignore"`); account is strictly created as `student`.
 - **Postconditions:** New active `student` account exists in PostgreSQL and can immediately sign in.
 
-#### UC-02: Manage Own Profile, Password & Active Sessions *(Linked to FR-01 â€” Owner: `THE`)*
+#### UC-02: Manage Own Profile, Password & Active Sessions *(Linked to FR-01 — Owner: `THE`)*
 - **Primary Actor:** Authenticated Student or Admin.
 - **Preconditions:** User holds a valid Bearer JWT with `profile:read` / `profile:write`.
 - **Main Success Scenario:**
@@ -175,7 +175,7 @@ flowchart LR
   - *Attempting to revoke another user's session:* Blocked with `403`/`404`.
 - **Postconditions:** Profile/password updated or target `user_session.revoked_at` timestamped.
 
-#### UC-03: Login, Rotate Refresh Token & Logout *(Linked to FR-02 â€” Owner: `THE`)*
+#### UC-03: Login, Rotate Refresh Token & Logout *(Linked to FR-02 — Owner: `THE`)*
 - **Primary Actor:** Registered Student or Admin.
 - **Preconditions:** Account exists, `is_active == True`, and `locked_until` is null or in the past.
 - **Main Success Scenario:**
@@ -189,30 +189,30 @@ flowchart LR
   - *Banned or deactivated account:* Rejected with `403 Forbidden`.
 - **Postconditions:** Active session tracked server-side or permanently revoked on logout.
 
-#### UC-04: Browse, Search (`?q=`) & Filter Courses *(Linked to FR-03 â€” Owner: `THE`)*
+#### UC-04: Browse, Search (`?q=`) & Filter Courses *(Linked to FR-03 — Owner: `THE`)*
 - **Primary Actor:** Guest, Student, or Admin.
 - **Preconditions:** None (public read).
 - **Main Success Scenario:**
   1. Visitor opens `/` (`GET /api/v1/courses`), seeing total courses, department counts, and live `/api/health` (`Online`) status.
-  2. Visitor presses `/` or types a course code/title keyword (`GET /api/v1/courses?q=CSE451`), filters by Department (`CSE`, `MAT`, `BBA`, `PHY`, `ENG`) or Level (`100`â€“`400`), or toggles Grid/Table view.
+  2. Visitor presses `/` or types a course code/title keyword (`GET /api/v1/courses?q=CSE451`), filters by Department (`CSE`, `MAT`, `BBA`, `PHY`, `ENG`) or Level (`100`–`400`), or toggles Grid/Table view.
   3. Clicking any course loads `/courses/{id}` (`GET /api/v1/courses/{id}`).
 - **Alternate / Exception Flows:**
   - *No matches:* Returns `200 OK` with `items: []` and renders an empty state with reset action.
   - *Unknown `course_id`:* Returns `404 Not Found`.
 - **Postconditions:** User navigates cleanly to the target course's resources.
 
-#### UC-05: Manage Courses CRUD *(Linked to FR-04 â€” Owner: `TS`)*
+#### UC-05: Manage Courses CRUD *(Linked to FR-04 — Owner: `TS`)*
 - **Primary Actor:** Admin (`courses:write`).
 - **Preconditions:** Admin is authenticated with `courses:write` scope.
 - **Main Success Scenario:**
   1. Admin opens `/admin/courses` and submits a new course (`POST /api/v1/courses`), updates metadata (`PUT /api/v1/courses/{id}`), or removes a course (`DELETE /api/v1/courses/{id}`).
-  2. Backend uppercases and validates `code` (2â€“20 chars), persists to `course`, records an `AuditLog` entry, and returns `201` / `200` / `204`.
+  2. Backend uppercases and validates `code` (2–20 chars), persists to `course`, records an `AuditLog` entry, and returns `201` / `200` / `204`.
 - **Alternate / Exception Flows:**
   - *Duplicate course code:* Returns `409 Conflict`.
   - *Guest or Student caller:* Returns `401` or `403 Forbidden`.
 - **Postconditions:** Public course catalogue reflects the change immediately.
 
-#### UC-06: Browse & Filter Public Materials *(Linked to FR-05 â€” Owner: `TS`)*
+#### UC-06: Browse & Filter Public Materials *(Linked to FR-05 — Owner: `TS`)*
 - **Primary Actor:** Guest, Student, or Admin.
 - **Preconditions:** Target course exists.
 - **Main Success Scenario:**
@@ -224,7 +224,7 @@ flowchart LR
   - *Empty filter result:* Displays a clear empty-state message.
 - **Postconditions:** Only verified materials are shown to public visitors.
 
-#### UC-07: Manage Core Materials CRUD *(Linked to FR-06 â€” Owner: `TS`)*
+#### UC-07: Manage Core Materials CRUD *(Linked to FR-06 — Owner: `TS`)*
 - **Primary Actor:** Admin (`materials:write`).
 - **Preconditions:** Admin is authenticated and target course exists.
 - **Main Success Scenario:**
@@ -235,7 +235,7 @@ flowchart LR
   - *Student/Guest caller:* Rejected with `403`/`401`.
 - **Postconditions:** Official Core Material list updated immediately.
 
-#### UC-08: Submit Pending Contribution *(Linked to FR-07 â€” Owner: `MJA`)*
+#### UC-08: Submit Pending Contribution *(Linked to FR-07 — Owner: `MJA`)*
 - **Primary Actor:** Authenticated Student or Admin (`contributions:write`).
 - **Preconditions:** User is logged in and target course exists.
 - **Main Success Scenario:**
@@ -246,7 +246,7 @@ flowchart LR
   - *Invalid URL or title `< 3` chars:* Returns `422 Unprocessable Entity`.
 - **Postconditions:** Contribution awaits Admin review in `pending` state (hidden from public).
 
-#### UC-09: Moderate Pending Contributions *(Linked to FR-08 â€” Owner: `MJA`)*
+#### UC-09: Moderate Pending Contributions *(Linked to FR-08 — Owner: `MJA`)*
 - **Primary Actor:** Admin (`contributions:moderate`).
 - **Preconditions:** Admin is authenticated and `pending` contributions exist.
 - **Main Success Scenario:**
@@ -258,7 +258,7 @@ flowchart LR
   - *Invalid status value:* Returns `422 Unprocessable Entity`.
 - **Postconditions:** Approved contributions appear publicly; rejected ones remain permanently hidden.
 
-#### UC-10: Edit / Withdraw Own Pending Contribution *(Linked to FR-09 â€” Owner: `MJA`)*
+#### UC-10: Edit / Withdraw Own Pending Contribution *(Linked to FR-09 — Owner: `MJA`)*
 - **Primary Actor:** Contribution Author (Student); Admin (delete policy).
 - **Preconditions:** Contribution exists; for Students, `author_id == current_user.id` and `status == "pending"`.
 - **Main Success Scenario:**
@@ -269,18 +269,18 @@ flowchart LR
   - *Already `approved` or `rejected` contribution:* Student edit rejected (`400`/`409`).
 - **Postconditions:** Pending submission updated or cleanly removed.
 
-#### UC-11: Post Material Request *(Linked to FR-10 â€” Owner: `SMMI`)*
+#### UC-11: Post Material Request *(Linked to FR-10 — Owner: `SMMI`)*
 - **Primary Actor:** Authenticated Student or Admin (`requests:write`).
 - **Preconditions:** User is logged in.
 - **Main Success Scenario:**
-  1. User enters a concise Request Title (`5â€“200` chars) and optional Description on `/courses/{id}` (`POST /api/v1/courses/{id}/requests`) or submits a new-course request (`POST /api/v1/requests` with `course_id=null`).
+  1. User enters a concise Request Title (`5–200` chars) and optional Description on `/courses/{id}` (`POST /api/v1/courses/{id}/requests`) or submits a new-course request (`POST /api/v1/requests` with `course_id=null`).
   2. Backend validates inputs, forces `status="open"`, persists `MaterialRequest`, and returns `201 Created`.
 - **Alternate / Exception Flows:**
   - *Guest caller:* Returns `401 Unauthorized`.
   - *Title `< 5` chars:* Returns `422 Unprocessable Entity`.
 - **Postconditions:** Request appears immediately in public request feeds with `Open` badge.
 
-#### UC-12: Browse Material Requests *(Linked to FR-11 â€” Owner: `SMMI`)*
+#### UC-12: Browse Material Requests *(Linked to FR-11 — Owner: `SMMI`)*
 - **Primary Actor:** Guest, Student, or Admin.
 - **Preconditions:** None (public read).
 - **Main Success Scenario:**
@@ -290,7 +290,7 @@ flowchart LR
   - *Unknown `course_id`:* Returns `404 Not Found`.
 - **Postconditions:** Visitors see unmet resource needs without exposing write controls to Guests.
 
-#### UC-13: Fulfill / Delete Material Request *(Linked to FR-12 â€” Owner: `SMMI`)*
+#### UC-13: Fulfill / Delete Material Request *(Linked to FR-12 — Owner: `SMMI`)*
 - **Primary Actor:** Request Owner or Admin (`requests:write`).
 - **Preconditions:** Request exists and caller is either `author_id` or `role == "admin"`.
 - **Main Success Scenario:**
@@ -300,7 +300,7 @@ flowchart LR
   - *Another Student attempting fulfillment/deletion:* Blocked with `403 Forbidden`.
 - **Postconditions:** Request reflects `fulfilled` status or is removed.
 
-#### UC-14: Collaborate in Study Groups & Admin Audit Hub *(Linked to FR-12 â€” Owner: `SMMI` & `THE`)*
+#### UC-14: Collaborate in Study Groups & Admin Audit Hub *(Linked to FR-12 — Owner: `SMMI` & `THE`)*
 - **Primary Actor:** Authenticated Students (Study Groups) and Admins (Admin Hub).
 - **Preconditions:** User is logged in; Admin Hub requires `stats:read` / `users:manage`.
 - **Main Success Scenario:**
@@ -408,7 +408,7 @@ flowchart LR
 
 ---
 
-## 5. Behavioral Design â€” UML State Transition Diagrams
+## 5. Behavioral Design — UML State Transition Diagrams
 
 ### 5.1 State Diagram A: `Contribution` Entity Lifecycle (`FR-07`, `FR-08`, `FR-09`)
 
@@ -639,7 +639,7 @@ erDiagram
 | **3** | **User Control and Freedom** | One-click filter resets, pending contribution edit/withdrawal (`FR-09`), individual session revocation (`/me/sessions`), and Light/Dark theme toggle. |
 | **4** | **Consistency and Standards** | Shared CSS custom properties across all pages, consistent button hierarchy, and safe external-link affordances. |
 | **5** | **Error Prevention** | Client + Pydantic v2 validation for `http(s)://` URLs and field lengths, submit-button locks, and server-side Admin self-demotion/ban protection (`403`). |
-| **6** | **Recognition Rather Than Recall** | Sidebar Department (`CSE`, `MAT`, `BBA`, `PHY`, `ENG`) and Level (`100`â€“`400`) filters, material type pills, and `/` search shortcut hint. |
+| **6** | **Recognition Rather Than Recall** | Sidebar Department (`CSE`, `MAT`, `BBA`, `PHY`, `ENG`) and Level (`100`–`400`) filters, material type pills, and `/` search shortcut hint. |
 | **7** | **Flexibility and Efficiency of Use** | Instant `?q=` search, Card Grid vs. Table toggle, bulk admin operations, and one-click CSV exports. |
 | **8** | **Aesthetic and Minimalist Design** | Editorial whitespace with zero clutter; Admin navigation and CRUD buttons are hidden from Guests and Students. |
 | **9** | **Recognize, Diagnose & Recover from Errors** | Specific, actionable messages for `401` expired session, `403` permission denied, `409` duplicate email/code, and `422` validation errors, plus Retry button on network failure. |

@@ -1,12 +1,12 @@
-﻿# PassDown
+# PassDown
 ## Individual Team Member Contributions
 
 | Document field | Value |
 |---|---|
-| Document version | 2.0 â€” Final Production Submission |
-| Course | CSE 451 â€” Software Engineering |
+| Document version | 2.0 — Final Production Submission |
+| Course | CSE 451 — Software Engineering |
 | Institution | Independent University, Bangladesh (IUB) |
-| Project | PassDown â€” Academic Resource-Sharing Platform |
+| Project | PassDown — Academic Resource-Sharing Platform |
 | Repository | `https://github.com/tanjilhasanemon/PassDown-Academic-Resource-Platform` |
 | Live Deployment | `https://passdown-academic-resource-platform.vercel.app/` |
 | Submission Date | November 2026 |
@@ -48,7 +48,7 @@ PassDown's 12 core functional requirements (`FR-01` through `FR-12`) were partit
   * Developed the Swiss Academic Archive Course Catalogue (`CourseListPage.tsx` with Department/Level sidebar filters, Grid/Table toggle, Quick Orientation Strip, and Active Filter Chips), Admin Courses (`AdminCoursesPage.tsx`), and Admin Core Materials (`AdminMaterialsPage.tsx`) screens.
   * Executed Light/Carbon Dark theme consistency checks and desktop/mobile (`375px`) responsiveness audits.
 * **Documentation & QA:**
-  * Co-authored TypeScript/React Coding Standards (`05`), UI Design Specification (`07`), and Nielsen's 10 Usability Heuristics evaluation (`08` â€” Lighthouse & WAVE audits).
+  * Co-authored TypeScript/React Coding Standards (`05`), UI Design Specification (`07`), and Nielsen's 10 Usability Heuristics evaluation (`08` — Lighthouse & WAVE audits).
 
 ### 2.3 Member 3: Md Jawad Abdullah (`MJA`, ID: `2230325`)
 * **Assigned Requirements:** `FR-07` (Submit Pending Contribution), `FR-08` (Admin Contribution Moderation), `FR-09` (Owner-Only Pending Edit & Withdrawal).
